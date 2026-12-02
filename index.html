@@ -402,7 +402,7 @@ html.nomk .cmk{border:0!important;background:none!important;padding:0!important;
 html.nomk .showsp .sp{background:none}html.nomk .showsp .sp::before{content:none}
 </style></head><body>
 <header><button class="ghost" id="tg" onclick="$('#toc').classList.toggle('open')">☰ 목차</button><b id="hm" role="button" tabindex="0" title="처음 화면으로" style="cursor:pointer">🌠 혜성특급</b><span id="acc"></span><span id="tm" class="tmc"></span><div id="hn" role="button" tabindex="0" title="공지 모두 보기"></div><div id="who"></div></header>
-<div id="wrap"><aside id="toc"></aside><main id="app"></main><aside id="side"></aside></div><footer id="ft">배곧해솔중학교 | v274</footer><div id="sv"></div>
+<div id="wrap"><aside id="toc"></aside><main id="app"></main><aside id="side"></aside></div><footer id="ft">배곧해솔중학교 | v275</footer><div id="sv"></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbwLLifk0o9iQ4pEEg1Owk8kzLDZc9b5xhTDTpzSzuRBdgkgqelYvBR_RpcgNHpUBqoA/exec';
 const $=s=>document.querySelector(s),app=$('#app');
@@ -1506,9 +1506,10 @@ function fbJunk(I,x){const ns=v=>String(v).replace(/\s/g,''),t=ns(x.text),lab=fb
   let e=bad(t);if(e)return '내가 쓴 글: '+e;
   const words=v=>String(v).split(/\s+/).map(w=>w.replace(/[^\w가-힣]/g,'')).filter(w=>w.length>1);
   for(let i=0;i<I.length;i++){if(I[i].k==='체크')continue;const a=ns(x.ans[i]);
-    if(!a.length)return `${lab[i]}을 써보세요 !!`;if(a.length>=t.length*.6)return `${lab[i]}에 글 전체를 붙여 넣지 마세요 !! 질문에 맞는 부분만 골라서 적으세요.`; // v274: 글 통째로 복붙 막기 (내가 쓴 글 길이의 60% 이상이면)
-    e=bad(a);if(e)return `${lab[i]}: ${e}`;
+    if(!a.length)return `${lab[i]}을 써보세요 !!`;e=bad(a);if(e)return `${lab[i]}: ${e}`;
     const W=words(x.ans[i]);if(W.length&&W.filter(w=>t.includes(w)).length<W.length*.7)return `${lab[i]}에 적은 내용이 내 글에 없어요. 글에서 그대로 찾아 붙여 넣으세요 !!`}
+  const seen={};for(let i=0;i<I.length;i++){if(I[i].k==='체크')continue; // v275: 문항 칸들에 완전히 똑같은 문장이 2번 이상 있으면 막기
+    for(const z of String(x.ans[i]).split(/(?<=[.!?。])\s+|\n+/)){const k=ns(z).replace(/[.!?。]+$/,'');if(k.length<5)continue;if(seen[k]!=null)return seen[k]===i?`${lab[i]}에 똑같은 문장을 두 번 넣지 마세요 !!`:`${lab[seen[k]]}과 ${lab[i]}에 똑같은 문장을 넣지 마세요 !! 질문마다 맞는 문장을 따로 찾아 적으세요.`;seen[k]=i}}
   return ''}
 /* v222: 피드백 화면에 들어왔을 때 새 결과(완료·거부)를 팝업으로 한 번 보여 줌 (기기별 localStorage 'fbpop|요청ID') */
 const fbPopSeen=id=>{try{return localStorage.getItem('fbpop|'+id)}catch(e){return 1}},fbPopMark=id=>{try{localStorage.setItem('fbpop|'+id,1)}catch(e){}};
