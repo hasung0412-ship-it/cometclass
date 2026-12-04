@@ -286,6 +286,9 @@ div.lk{margin:10px 0 0;color:var(--sub);font-size:14px}.lw.locked{opacity:.45}.l
 .hnb{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;height:230px}.hnp{position:relative;display:flex;flex-direction:column-reverse;align-items:center;gap:3px;padding:8px 4px;border:1px solid var(--line);border-radius:var(--r2);background:var(--surface);cursor:pointer}
 .hnp.on{border-color:var(--info-ink);background:var(--info-bg)}.hns{position:absolute;bottom:8px;top:24px;left:50%;width:6px;margin-left:-3px;border-radius:999px;background:var(--line2)}.hnd{position:relative;height:22px;border-radius:999px;border:1px solid #0004}
 .nqb{display:grid;gap:2px;max-width:420px;aspect-ratio:1;margin:0 auto}.nqc{aspect-ratio:1;padding:0;border:none;border-radius:4px;background:var(--surface);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}.nqc.dk{background:var(--raise)}
+.m4b{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px;margin:0 auto;padding:8px;border-radius:var(--r2);background:var(--raise);touch-action:none;user-select:none}.m4c{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:var(--r1);background:var(--surface);border:1px solid var(--line);font-weight:bold;font-size:24px;color:var(--ink)}.m4c.hi{color:var(--warn-ink)}.m4c.top{color:var(--ok-ink);border-color:var(--ok-ink)}.m4c.sm{font-size:18px}
+.bbw{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:flex-start;user-select:none}.bbb{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;width:min(100%,336px);padding:4px;border-radius:var(--r2);background:var(--raise)}.bbc{aspect-ratio:1;border-radius:4px;background:var(--surface);cursor:pointer}.bbc.pv{outline:2px solid var(--ok-ink);outline-offset:-2px}.bbc.pvx{outline:2px solid var(--no-ink);outline-offset:-2px}
+.bbp{display:flex;flex-direction:column;gap:10px;min-width:150px}.bbk{display:grid;gap:2px;padding:8px;border:2px solid var(--line);border-radius:var(--r2);background:var(--surface);cursor:pointer;justify-content:center;min-height:40px}.bbk.on{border-color:var(--info-ink);background:var(--info-bg)}.bbk.used{visibility:hidden}.bbk.no{opacity:.4}.bbk i{width:16px;height:16px;border-radius:3px}
 .nqc.q{background:var(--ok-bg)}.nqc.bad{background:var(--no-bg);color:var(--no-ink)}
 .rnc{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:var(--r2);background:var(--surface);cursor:pointer}
 .fbpg{width:min(1280px,calc(100vw - 64px));margin-left:min(0px,calc((100% - min(1280px,100vw - 64px)) / 2))} /* v221: 제목 줄과 목록·상세가 같은 틀(최대 1280px) */
@@ -403,7 +406,7 @@ html.nomk .cmk{border:0!important;background:none!important;padding:0!important;
 html.nomk .showsp .sp{background:none}html.nomk .showsp .sp::before{content:none}
 </style></head><body>
 <header><button class="ghost" id="tg" onclick="$('#toc').classList.toggle('open')">☰ 목차</button><b id="hm" role="button" tabindex="0" title="처음 화면으로" style="cursor:pointer">🌠 혜성특급</b><span id="acc"></span><span id="tm" class="tmc"></span><div id="hn" role="button" tabindex="0" title="공지 모두 보기"></div><div id="who"></div></header>
-<div id="wrap"><aside id="toc"></aside><main id="app"></main><aside id="side"></aside></div><footer id="ft">배곧해솔중학교 | v276</footer><div id="sv"></div>
+<div id="wrap"><aside id="toc"></aside><main id="app"></main><aside id="side"></aside></div><footer id="ft">배곧해솔중학교 | v277</footer><div id="sv"></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbwLLifk0o9iQ4pEEg1Owk8kzLDZc9b5xhTDTpzSzuRBdgkgqelYvBR_RpcgNHpUBqoA/exec';
 const $=s=>document.querySelector(s),app=$('#app');
@@ -1409,7 +1412,7 @@ function adminMenu(){here('amenu',{});app.innerHTML=`<h2 style="margin:0 0 14px"
   <div class="amr"><b>공지 관리</b><div class="amx"><button class="aml" data-nnew>- 공지 등록</button><button class="aml" data-nedt>- 공지 수정</button></div></div>
   <div class="amr"><b>미니게임 횟수</b><div class="amx" id="amg"><small>불러오는 중...</small></div></div></div>`;fbBadge();
   api('mgStats').then(r=>{const e=$('#amg');if(!e)return;if(!r||r.error)return e.innerHTML='<small>불러오지 못했어요</small>'; // v244: 학생들이 게임을 연 횟수만 (점수는 저장 안 함)
-    const N={hanoi:'하노이탑',queen:'N퀸',run:'점프 달리기',dodge:'화살 피하기',react:'반응속도'},c=r.cnt||{};e.innerHTML=`<small>${Object.keys(N).sort((a,b)=>(c[b]||0)-(c[a]||0)).map(k=>`${N[k]} ${c[k]||0}회`).join(" · ")}</small>`});
+    const N={hanoi:'하노이탑',queen:'N퀸',run:'점프 달리기',dodge:'화살 피하기',react:'반응속도',merge:'숫자 합치기',blocks:'블록 채우기'},c=r.cnt||{};e.innerHTML=`<small>${Object.keys(N).sort((a,b)=>(c[b]||0)-(c[a]||0)).map(k=>`${N[k]} ${c[k]||0}회`).join(" · ")}</small>`});
   app.querySelector('[data-msgs]').onclick=()=>msgsView();app.querySelector('[data-grd]').onclick=()=>gradesView();app.querySelector('[data-nnew]').onclick=()=>noticeView('new');app.querySelector('[data-nedt]').onclick=()=>noticeView('edit');app.querySelector('[data-fbq]').onclick=()=>fbAdmin();
   api('msgList').then(r=>{if(r&&r.blocked)MB.blk=r.blocked;const e=$('#amm');if(!e)return;if(!r||r.error)return e.innerHTML='<small>한마디를 불러오지 못했어요</small>'; // 오늘 올라온 한마디 중 최근 2개만 미리 보기
     const T=r.list.filter(x=>!x.date||x.date===r.date).slice(-2).reverse();e.innerHTML=T.length?T.map(x=>`<div class="amt"><span class="mbg ${x.status}">${esc(x.status)}</span> ${esc(x.text)}</div>`).join(''):'<small>오늘 올라온 한마디가 없어요</small>'})}
@@ -1578,7 +1581,7 @@ const FB={n:null,hide:''};
    창 안에서 게임(하노이탑·N퀸·점프 달리기)을 고르고, 게임의 '닫기'는 게임만 닫고 기다림 창으로 돌아옴.
    창이 열려 있고 탭이 보이는 동안은 타이머가 멈춤(tmAccrue). 피드백이 완료되면 fbNote가 창을 닫고 '피드백이 완료됐어요!'를 띄움. */
 try{localStorage.removeItem('mgrun');localStorage.removeItem('mgdodge')}catch(e){}
-const MG={lock:false,best:{},raf:0,key:null,ku:null,last:null,cancel:null,ord:['hanoi','queen','run','dodge','react'],to:0};
+const MG={lock:false,best:{},raf:0,key:null,ku:null,last:null,cancel:null,ord:['hanoi','queen','run','dodge','react','merge','blocks'],to:0};
 /* v245 미니게임 판 수: 게임을 열 때 + 안에서 다시 시작할 때마다 한 판(mgPlus). 모아 두었다가 게임을 닫거나 바꿀 때·탭을 떠날 때 한 번에 보냄(mgFlush) */
 function mgPlus(g){MG.n=MG.n||{};MG.n[g]=(MG.n[g]||0)+1}
 function mgFlush(){const c=MG.n;MG.n={};if(c&&Object.keys(c).length)api('mgPlay',{c})}
@@ -1587,7 +1590,7 @@ function mgStop(){mgFlush();cancelAnimationFrame(MG.raf);MG.raf=0;clearTimeout(M
 function mgClose(){mgStop();const m=$('#mgw');if(m)m.remove()}
 const mgMineH=last=>`<div class="mgmine" hidden><pre class="fbp">${esc(last.text)}</pre>${(()=>{const lab=fbLab(last.ans);return last.ans.map((x,i)=>`<div class="fbq">${lab[i]}</div>${fbAnsH(x)}`).join('')})()}</div>`;
 function mgMine(m){const b=m.querySelector('[data-mine]');if(b)b.onclick=()=>{const p=m.querySelector('.mgmine');p.hidden=!p.hidden;b.textContent=p.hidden?'내 글 다시 보기':'내 글 접기'}}
-function mgWait(last,cancel,done){if(last){MG.last=last;MG.cancel=cancel;MG.done=!!done}last=MG.last;mgStop();let m=$('#mgw');if(!m){m=document.createElement('div');m.id='mgw';m.className='modal';document.body.appendChild(m);MG.ord=['hanoi','queen','run','dodge','react'].sort(()=>Math.random()-.5)} // v215: 1·2·3번에 게임을 무작위로
+function mgWait(last,cancel,done){if(last){MG.last=last;MG.cancel=cancel;MG.done=!!done}last=MG.last;mgStop();let m=$('#mgw');if(!m){m=document.createElement('div');m.id='mgw';m.className='modal';document.body.appendChild(m);MG.ord=['hanoi','queen','run','dodge','react','merge','blocks'].sort(()=>Math.random()-.5)} // v215: 1·2·3번에 게임을 무작위로
   const rd=last.st==='읽는 중';
   m.innerHTML=`<div class="mgcol"><div class="mb" style="position:relative"><button class="mgx" data-close title="닫기">✕</button>${MG.done?'<h3 style="margin:0 34px 6px 0">피드백 내용 없음!</h3><p class="mgtip" style="margin:0 0 12px">고생했으니 조용히 할 거 하든가, 이거 하세요</p><div class="row"><button class="ghost" data-mine>내 글 다시 보기</button></div>':`<h3 style="margin:0 34px 6px 0">내가 글을 다시 읽고 보내줄 때까지 기다려보세요.</h3><p class="mgtip" style="margin:0 0 12px">${rd?'내가 읽는 중이라 지금은 글을 고칠 수 없어요.':'피드백 전송 완료! 내가 읽기 전엔 고쳐서 다시 보낼 수 있습니다.'} 피드백이 완료되면 이 창이 저절로 닫혀요.${rd?'':fbqH()}</p>`
     +`<div class="row"><button class="ghost" data-mine>내 글 다시 보기</button>${rd?'':'<button class="ghost" data-cancel>글 수정하기</button>'}</div>`}${mgMineH(last)}</div>`
@@ -1599,7 +1602,7 @@ function mgOpen(kind){const m=$('#mgw');if(!m)return;mgStop();const full=kind===
   m.innerHTML=`<div class="mb mgb"><div class="row" style="justify-content:flex-end;align-items:center;margin:0 0 10px"><div class="row">${full?'':'<button class="ghost" data-mine>내 글 다시 보기</button>'}<button class="ghost" data-x>닫기</button></div></div>`
     +(full?'':mgMineH(MG.last))+`<div class="mga"></div></div>`;
   mgMine(m);m.querySelector('[data-x]').onclick=()=>mgWait();
-  ({hanoi:mgHanoi,queen:mgQueen,run:mgRun,dodge:mgDodge,react:mgReact})[kind](m.querySelector('.mga'))}
+  ({hanoi:mgHanoi,queen:mgQueen,run:mgRun,dodge:mgDodge,react:mgReact,merge:mgMerge,blocks:mgBlocks})[kind](m.querySelector('.mga'))}
 function mgHanoi(a,n){n=n||4;mgPlus('hanoi');let P=[[...Array(n)].map((_,i)=>n-i),[],[]],sel=-1,mv=0;const C=['--sky','--mint','--butter','--peach','--lav','--sky','--mint'];
   const draw=()=>{const won=P[2].length===n;a.innerHTML=`<div class="mgrule"><b>목표</b> 왼쪽 기둥의 원판을 모두 <b>오른쪽 기둥</b>으로 옮기기!<br><b>규칙</b> ① 한 번에 원판 하나만 옮겨요. ② 맨 위에 있는 원판만 옮길 수 있어요. ③ 큰 원판을 작은 원판 위에 올릴 수 없어요.</div>`+`<div class="row" style="align-items:center;margin-bottom:10px">원판 ${[3,4,5,6,7].map(k=>`<button class="chip ${k===n?'on':''}" data-n="${k}">${k}개</button>`).join('')}<span style="flex:1"></span><span>움직인 횟수 <b>${mv}</b> · 최소 ${2**n-1}</span></div>`
     +`<div class="hnb">${P.map((p,i)=>`<div class="hnp${sel===i?' on':''}" data-p="${i}"><div class="hns"></div>${p.map(d=>`<div class="hnd" style="width:${20+d*11}%;background:var(${C[d-1]})"></div>`).join('')}</div>`).join('')}</div>`
@@ -1678,6 +1681,48 @@ function mgReact(a){a.innerHTML=`<div class="mgrule"><b>목표</b> 상자가 <b>
 /* v254: 내 앞에 기다리는 글 수 (서버가 1분마다 오는 전광판 확인에 실어 보냄, 숫자만) */
 const fbqT=n=>n?`지금 내 앞에 ${n}개의 글이 기다리고 있어요.`:'지금 내 앞에 기다리는 글이 없어요. 곧 읽을게요!',fbqH=()=>FB.q==null?'':`<b class="fbqn" style="display:block;margin-top:6px">${fbqT(FB.q)}</b>`;
 function fbqUpd(n){FB.q=n==null?null:n;document.querySelectorAll('.fbqn').forEach(e=>{if(FB.q==null)e.remove();else e.textContent=fbqT(FB.q)})}
+/* v277 숫자 합치기(4×4): 방향키·WASD·스와이프로 모든 타일을 밀고, 같은 숫자가 부딪히면 합쳐짐(한 번 밀 때 한 번만). 4096을 만들면 성공, 그 뒤로도 계속 가능 */
+function mgMerge(a){a.innerHTML=`<div class="mgrule"><b>목표</b> 같은 숫자를 합쳐 <b>4096</b>을 만들자!<br><b>조작</b> 방향키(또는 W·A·S·D)나 화면을 밀어서 모든 타일을 한쪽으로 밀어요. 같은 숫자 두 개가 부딪히면 하나로 합쳐져 2배가 돼요. 한 번 밀 때 합쳐진 타일은 그 턴에 다시 합쳐지지 않아요. 밀 때마다 빈칸에 2 또는 4가 하나 생겨요.</div><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px"><span class="m4s"></span><button class="ghost" data-r>다시 시작</button></div><div class="m4b"></div><p class="mgmsg"></p>`;
+  const B=a.querySelector('.m4b'),sc=a.querySelector('.m4s'),msg=a.querySelector('.mgmsg');let G,score,won,over;
+  const add=()=>{const e=G.map((v,i)=>v?-1:i).filter(i=>i>=0);if(e.length)G[e[Math.floor(Math.random()*e.length)]]=Math.random()<.9?2:4};
+  const start=()=>{mgPlus('merge');G=Array(16).fill(0);score=0;won=false;over=false;add();add();draw()};
+  const can=()=>G.some((v,i)=>!v||(i%4<3&&v===G[i+1])||(i<12&&v===G[i+4]));
+  const line=(d,k)=>[0,1,2,3].map(j=>d==='l'?k*4+j:d==='r'?k*4+3-j:d==='u'?j*4+k:(3-j)*4+k); // 미는 쪽부터 차례로
+  const move=d=>{if(over)return;let ch=false;for(let k=0;k<4;k++){const I=line(d,k),v=I.map(i=>G[i]).filter(x=>x),o=[];
+      for(let j=0;j<v.length;j++){if(v[j]===v[j+1]){o.push(v[j]*2);score+=v[j]*2;if(v[j]*2===4096)won=true;j++}else o.push(v[j])}
+      while(o.length<4)o.push(0);I.forEach((i,j)=>{if(G[i]!==o[j])ch=true;G[i]=o[j]})}
+    if(!ch)return;add();if(!can())over=true;if(score>(MG.best.merge||0))MG.best.merge=score;draw()};
+  const draw=()=>{B.innerHTML=G.map(v=>`<div class="m4c${v>=4096?' top':v>=512?' hi':''}${v>=1024?' sm':''}" style="${v?`background:var(${['--raise','--sky','--mint','--butter','--peach','--lav','--info-bg','--ok-bg','--warn-bg','--no-bg','--active','--active','--active'][Math.log2(v)-1]||'--active'})`:''}">${v||''}</div>`).join('');
+    sc.innerHTML=`점수 <b>${score}</b> · 최고 <b>${MG.best.merge||0}</b>`;msg.innerHTML=over?'<b>더 이상 움직일 수 없어요!</b> \'다시 시작\'을 눌러 보세요.':won?'⭐ 4096 성공! 계속해서 8192에 도전해 보세요.':'가장 큰 숫자를 한쪽 구석에 모아 두면 쉬워요.'};
+  const map={ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r'};
+  MG.key=e=>{if(!$('#mgw'))return;const k=map[e.code]||map[e.key];if(k){e.preventDefault();move(k)}};addEventListener('keydown',MG.key);
+  let p0=null;B.onpointerdown=e=>{p0=[e.clientX,e.clientY]};B.onpointerup=e=>{if(!p0)return;const dx=e.clientX-p0[0],dy=e.clientY-p0[1];p0=null;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;move(Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'))};
+  a.querySelector('[data-r]').onclick=start;start()}
+/* v277 블록 채우기(8×8): 블록 3개를 모두 놓으면 새 3개. 돌리기·옮기기 없음. 가로·세로 한 줄을 채우면 사라짐. 놓을 곳이 없으면 끝.
+   점수: 놓은 칸 수 + 지운 줄 보너스(줄 수×줄 수×10) × 콤보. 줄을 지운 뒤 3번 안에 또 지우면 콤보가 이어지고, 한 번에 2줄 이상 지우면 끊길 뻔한 콤보도 이어짐 */
+function mgBlocks(a){const SH=['1','11','1/1','111','1/1/1','1111','1/1/1/1','11111','1/1/1/1/1','11/11','111/111/111','10/11','01/11','11/10','11/01','100/100/111','001/001/111','111/100/100','111/001/001','111/010','010/111','10/11/10','01/11/01','110/011','011/110','10/11/01','01/11/10','11/11/11','111/111'].map(t=>t.split('/').map(r=>[...r].map(Number))),COL=['--info-ink','--ok-ink','--warn-ink','--no-ink','--active-ink'];
+  a.innerHTML=`<div class="mgrule"><b>목표</b> 블록을 판에 놓아 <b>가로나 세로 한 줄</b>을 꽉 채우면 그 줄이 사라져요. 최대한 오래 버티며 점수를 올리자!<br><b>조작</b> 오른쪽 블록을 하나 고르고 판의 칸을 누르면, 그 칸이 블록의 왼쪽 위가 되도록 놓여요. 블록은 돌릴 수 없고, 3개를 모두 놓아야 새 블록이 나와요. 남은 블록을 놓을 곳이 없으면 끝나요.</div><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px"><span class="bbs"></span><button class="ghost" data-r>다시 시작</button></div><div class="bbw"><div class="bbb"></div><div class="bbp"></div></div><p class="mgmsg"></p>`;
+  const B=a.querySelector('.bbb'),P=a.querySelector('.bbp'),sc=a.querySelector('.bbs'),msg=a.querySelector('.mgmsg');let G,hand,sel,score,combo,miss,over,note;
+  const fits=(s,r,c)=>s.every((row,i)=>row.every((v,j)=>!v||(r+i<8&&c+j<8&&!G[(r+i)*8+c+j])));
+  const any=s=>{for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(fits(s,r,c))return true;return false};
+  const deal=()=>{hand=[0,1,2].map(()=>({s:SH[Math.floor(Math.random()*SH.length)],c:COL[Math.floor(Math.random()*COL.length)]}));sel=-1};
+  const start=()=>{mgPlus('blocks');G=Array(64).fill(0);score=0;combo=0;miss=0;over=false;note='';deal();draw()};
+  const place=(r,c)=>{const h=hand[sel];if(!h||over||!fits(h.s,r,c))return;let n=0;h.s.forEach((row,i)=>row.forEach((v,j)=>{if(v){G[(r+i)*8+c+j]=h.c;n++}}));hand[sel]=null;sel=-1;
+    const rows=[...Array(8).keys()].filter(i=>[...Array(8).keys()].every(j=>G[i*8+j])),cols=[...Array(8).keys()].filter(j=>[...Array(8).keys()].every(i=>G[i*8+j])),L=rows.length+cols.length;
+    rows.forEach(i=>{for(let j=0;j<8;j++)G[i*8+j]=0});cols.forEach(j=>{for(let i=0;i<8;i++)G[i*8+j]=0});score+=n;
+    if(L){if(miss>=3&&L<2)combo=0;combo++;miss=0;const g=L*L*10*combo;score+=g;note=`${L}줄 지움! +${g}`+(combo>1?` (콤보 ${combo})`:'')}else{miss++;note=''}
+    if(hand.every(x=>!x))deal();if(!hand.some(x=>x&&any(x.s)))over=true;if(score>(MG.best.blocks||0))MG.best.blocks=score;draw()};
+  const cells=(s,col)=>`<div class="bbk" style="grid-template-columns:repeat(${s[0].length},16px)">`+s.map(row=>row.map(v=>`<i style="background:${v?`var(${col})`:'transparent'}"></i>`).join('')).join('')+'</div>';
+  const draw=()=>{B.innerHTML=G.map((v,k)=>`<div class="bbc" data-k="${k}" style="${v?`background:var(${v})`:''}"></div>`).join('');
+    P.innerHTML=hand.map((h,i)=>h?cells(h.s,h.c).replace('class="bbk"',`class="bbk${sel===i?' on':''}${any(h.s)?'':' no'}" data-h="${i}"`):'<div class="bbk used"></div>').join('');
+    sc.innerHTML=`점수 <b>${score}</b> · 최고 <b>${MG.best.blocks||0}</b>${combo>1&&miss<3?` · 콤보 <b>${combo}</b>`:''}`;
+    msg.innerHTML=over?'<b>더 놓을 곳이 없어요!</b> \'다시 시작\'을 눌러 보세요.':note?`<b>${note}</b>`:sel<0?'오른쪽에서 블록을 먼저 골라요.':'놓을 칸을 누르세요. 초록 테두리면 놓을 수 있어요.';
+    P.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{if(over)return;sel=sel===+b.dataset.h?-1:+b.dataset.h;note='';draw()})};
+  const pv=k=>{B.querySelectorAll('.pv,.pvx').forEach(e=>e.classList.remove('pv','pvx'));const h=hand[sel];if(!h||k==null)return;const r=Math.floor(k/8),c=k%8,ok=fits(h.s,r,c);
+    h.s.forEach((row,i)=>row.forEach((v,j)=>{if(v&&r+i<8&&c+j<8)B.children[(r+i)*8+c+j].classList.add(ok?'pv':'pvx')}))};
+  B.onmouseover=e=>{const t=e.target.closest('[data-k]');pv(t?+t.dataset.k:null)};B.onmouseleave=()=>pv(null);
+  B.onclick=e=>{const t=e.target.closest('[data-k]');if(!t)return;const k=+t.dataset.k;place(Math.floor(k/8),k%8);pv(k)};
+  a.querySelector('[data-r]').onclick=start;start()}
 function fbNote(x){if(x&&FB.hide!==x.id&&$('#mgw')&&fbStuV()){mgClose();MG.best={}} // v218: 최고 기록은 저장 없이 이번 기다림 동안만
  // v213: 피드백이 오면 게임 강제 종료
   const o=$('#fbnote');if(!x||FB.hide===x.id||!fbStuV()){if(o&&(!x||FB.hide===x.id))o.remove();return}if(o)return;
