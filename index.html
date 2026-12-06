@@ -406,7 +406,7 @@ html.nomk .cmk{border:0!important;background:none!important;padding:0!important;
 html.nomk .showsp .sp{background:none}html.nomk .showsp .sp::before{content:none}
 </style></head><body>
 <header><button class="ghost" id="tg" onclick="$('#toc').classList.toggle('open')">☰ 목차</button><b id="hm" role="button" tabindex="0" title="처음 화면으로" style="cursor:pointer">🌠 혜성특급</b><span id="acc"></span><span id="tm" class="tmc"></span><div id="hn" role="button" tabindex="0" title="공지 모두 보기"></div><div id="who"></div></header>
-<div id="wrap"><aside id="toc"></aside><main id="app"></main><aside id="side"></aside></div><footer id="ft">배곧해솔중학교 | v279</footer><div id="sv"></div>
+<div id="wrap"><aside id="toc"></aside><main id="app"></main><aside id="side"></aside></div><footer id="ft">배곧해솔중학교 | v280</footer><div id="sv"></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbwLLifk0o9iQ4pEEg1Owk8kzLDZc9b5xhTDTpzSzuRBdgkgqelYvBR_RpcgNHpUBqoA/exec';
 const $=s=>document.querySelector(s),app=$('#app');
@@ -1037,7 +1037,12 @@ function asmInit(bx,it,items,no,act,r){const NT=r&&(r.notes=r.notes||{});
       if(src){src.value=ab.value;const ev=new Event('input',{bubbles:true});ev.fromAsm=1;src.dispatchEvent(ev)}if(cd.style.display!=='none')cd.textContent=all();return}
     const i=e.target.closest&&e.target.closest('.asb');if(!i)return;BV[i.dataset.b]=i.value;try{localStorage.setItem(bk,JSON.stringify(BV))}catch(_){}
     i.style.width=asbW(i.value,i.placeholder);i.classList.remove('ok','no');const c=bcls(i.dataset.ans,i.value).trim();if(c)i.classList.add(c);if(cd.style.display!=='none')cd.textContent=all()});
-  draw();bx.addEventListener('pointerenter',()=>{if(!stk.contains(document.activeElement))draw()}); // 위에서 블록 코드를 고치고 오면 바로 반영 (빈칸 쓰는 중에는 그대로 둠)
+  draw();
+  /* v280: 예전엔 마우스가 조립 상자에 들어올 때마다(pointerenter) 다시 그렸는데, 마우스를 빨리 옮기며 누르거나 스크롤 직후 누르면
+     누르는 순간 버튼이 새로 바뀌어서 그 클릭이 사라졌어요. 이제는 위 문제 칸의 블록 코드를 고칠 때(입력 멈추고 0.3초 뒤)에만 다시 그려요 */
+  let rdt;const onSrc=e=>{if(!bx.isConnected)return document.removeEventListener('input',onSrc);const t=e.target;if(e.fromAsm||!t||t.tagName!=='TEXTAREA'||t.classList.contains('cnote')||bx.contains(t))return;
+    const q=t.closest('#items .box[data-q]:not(.asm)');if(!q||!bl.some(b=>String(b.q)===q.dataset.q))return;clearTimeout(rdt);rdt=setTimeout(()=>{if(bx.isConnected&&!stk.contains(document.activeElement))draw()},300)};
+  document.addEventListener('input',onSrc);
   bx.querySelector('.arun').onclick=async()=>{draw();const ain=bx.querySelector('.ain');if(/\binput\s*\(/.test(all())&&!ain.value.trim()){toast('input에 값을 입력하세요!');ain.focus();return}if(bmiss()){out.style.display='block';out.textContent='빈칸을 모두 채워야 실행할 수 있어요 !!';return}out.style.display='block';out.textContent='실행 중... (처음에는 10~30초 걸려요)';try{putOut(out,'출력:\n'+(await runPy(all(),bx.querySelector('.ain').value)||'(출력 없음)'))}catch(e){out.textContent='파이썬을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'}};
   bx.querySelector('.aall').onclick=()=>{const on=cd.style.display==='none';cd.style.display=on?'block':'none';if(on)cd.textContent=all()};
   bx.querySelector('.asv').onclick=async e=>{const b=e.currentTarget;if(!(SKI>=0?bl.some(b=>has(b.q)):ord.length)){m.className='msg no';m.textContent='블록을 먼저 붙여보세요 !!';return}if(bmiss()){m.className='msg no';m.textContent='빈칸을 모두 채워 보세요 !!';return}b.disabled=true;m.className='msg wait';m.textContent='저장 중...';const a=all(),x=await api('submit',{no,act,q:it.q,answer:a,ok:true});b.disabled=false;if(x.error){m.className='msg no';m.textContent=x.error;return}rec(no,act,it.q,a,true);m.className='msg ok';m.textContent='조립한 코드 저장 완료!'}}
