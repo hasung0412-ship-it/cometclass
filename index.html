@@ -406,7 +406,7 @@ html.nomk .cmk{border:0!important;background:none!important;padding:0!important;
 html.nomk .showsp .sp{background:none}html.nomk .showsp .sp::before{content:none}
 </style></head><body>
 <header><button class="ghost" id="tg" onclick="$('#toc').classList.toggle('open')">☰ 목차</button><b id="hm" role="button" tabindex="0" title="처음 화면으로" style="cursor:pointer">🌠 혜성특급</b><span id="acc"></span><span id="tm" class="tmc"></span><div id="hn" role="button" tabindex="0" title="공지 모두 보기"></div><div id="who"></div></header>
-<div id="wrap"><aside id="toc"></aside><main id="app"></main><aside id="side"></aside></div><footer id="ft">배곧해솔중학교 | v280</footer><div id="sv"></div>
+<div id="wrap"><aside id="toc"></aside><main id="app"></main><aside id="side"></aside></div><footer id="ft">배곧해솔중학교 | v281</footer><div id="sv"></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbwLLifk0o9iQ4pEEg1Owk8kzLDZc9b5xhTDTpzSzuRBdgkgqelYvBR_RpcgNHpUBqoA/exec';
 const $=s=>document.querySelector(s),app=$('#app');
@@ -725,12 +725,14 @@ function cmkV(o){const p=o.split('|').map(x=>x.trim()),c=colr(p[0],{...PAL,노�
 const cmk=h=>h.replace(CMK,(m,t,o)=>{const v=cmkV(o);if(!v)return m;const bg=`background:color-mix(in srgb,${v.c} 16%,transparent)`;return `<span class="cmk" style="${v.sh==='밑줄'?`border-bottom:3px solid ${v.c};${bg}`:`border:2px solid ${v.c};${bg};border-radius:${v.sh==='동그라미'?'999px;padding:0 6px':'5px;padding:0 3px'}`}">${t}</span>`}),cmkS=s=>s.replace(CMK,(m,t,o)=>cmkV(o)?t:m);
 function fx(s){const st=[],lk=[];s=s.replace(/`([^`\n]+)`/g,(m,c)=>{st.push(c);return '\u0001'+(st.length-1)+'\u0001'});
   s=s.replace(/\[\s*링크\s*[:：]\s*([^|\]]*?)\s*\|\s*(https?:\/\/[^\s"'<>\]|]+)\s*\]/g,(m,t,u)=>{lk.push(`<a class='lk' href='${u}' target='_blank' rel='noopener noreferrer'>${t||u}</a>`);return '\u0002'+(lk.length-1)+'\u0002'});
+  s=s.replace(/\[\s*용어\s*[:：]\s*([^|\]]+?)\s*(?:\|\s*([^\]]*?)\s*)?\]/g,(m,t,c)=>{TMS.push({e:unesc(t),cn:unesc(c||t),tx:1,own:!!c});return `<span class='hotc tm' onclick='conceptPop(TMS[${TMS.length-1}])'>${t}</span>`}); // [용어:글자] 또는 [용어:글자|사전 이름 또는 설명] = 누르면 설명 창
   s=s.replace(/\[\s*색\s*[:：]([^|\]]+)\|([^\]]*)\]/g,(m,c,x)=>{const v=colr(c,PAL);return v?`<span style='color:${v}'>${bx(x)}</span>`:m})
     .replace(/\[\s*형광\s*[:：]([^|\]]+)\|([^\]]*)\]/g,(m,c,x)=>{const v=colr(c,HL);return v?`<mark style='background:${v};border-radius:4px;padding:0 3px'>${bx(x)}</mark>`:m})
     .replace(/\[\s*(크게|작게)\s*[:：]([^\]]*)\]/g,(m,k,x)=>`<span style='font-size:${k==='크게'?'1.3em':'.85em'}'>${bx(x)}</span>`)
     .replace(/\[\s*(?:글꼴|서체)\s*[:：]\s*(강원|교보)\s*\|([^\]]*)\]/g,(m,k,x)=>`<span style='font-family:${k==='강원'?'GangwonEduSaeeum':'KyoboHand'},KoPubWorld Dotum,sans-serif;font-size:1.2em'>${bx(x)}</span>`)
     .replace(/^([ \t]*)\*\*([^*\n]+?)\*\*[ \t]*$/gm,'$1<b class=sh>$2</b>').replace(/\*\*([^*\n]+?)\*\*/g,'<b class=hb>$1</b>').replace(/__([^_\n]+?)__/g,'<u>$1</u>').replace(/~~([^~\n]+?)~~/g,'<s>$1</s>');
   return s.replace(/\u0001(\d+)\u0001/g,(m,i)=>`<code class='ic'>${st[i]}</code>`).replace(/\u0002(\d+)\u0002/g,(m,i)=>lk[i])}
+const TMS=[],unesc=x=>String(x).replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&amp;/g,'&');
 const wp=u=>/^https?:/i.test(u)?u:u.replace(/\.(png|jpe?g)$/i,'.webp'); // [그림:사진.png] → 같은 이름 사진.webp를 먼저 띄우고, 없으면 원래 파일
 function pic(s){return s.replace(/\[그림:([^\]\s|]+)(?:\|([^\]]*))?\]/g,(m,u,cap)=>/^(https?:\/\/[^\s"']+|[\w\-.\/%]+)$/i.test(u)?`<figure class="fig"><img class="pic" loading="lazy" decoding="async" src="${wp(u)}"${wp(u)!==u?` onerror="this.onerror=null;this.src='${u}'"`:''} alt="${cap?cap.replace(/<[^>]*>/g,'').trim():'그림'}">${cap?`<figcaption>${cap.trim()}</figcaption>`:''}</figure>`:m)}
 function qz(s){return s.replace(/\[\s*(주관식|드롭다운|객관식|예아니오)\s*[:：]([^\]]*)\]/g,(m,k,b)=>{const p=b.split('|').map(x=>x.trim());let q=p[0],ans,opts,h;
@@ -1096,7 +1098,7 @@ function hotCode0(src){src=String(src??'');if(src.indexOf('{{')<0)return esc(src
 function hotPlain(sp){const h=HOTS[+sp.dataset.hk];if(!h)return;if(h.cn)return conceptPop(h);if(sp.classList.contains('ok'))return hotPop({e:h.e,st:h.st.map(s=>({msg:hotFill(s),ans:null}))},'',()=>{});hotPop(h,'✅ 다 맞혔음 !',()=>{sp.classList.add('ok');const d=sp.parentNode.querySelector(`.hotd[data-hd="${sp.dataset.hk}"]`);if(d)d.dataset.d=hotDesc(h)})}
 /* 개념 칸: 용어 사전에 같은 이름이 있으면 그 설명을, 없으면 적은 글을 그대로 보여 줘요 */
 async function conceptPop(h){if(document.querySelector('.modal.hot:not(.ad-out)'))return;let t=null;try{const r=await get('info',()=>api('info'));t=(r.terms||[]).find(x=>norm(x.name)===norm(h.cn))}catch(e){}
-  const m=document.createElement('div');m.className='modal hot';m.innerHTML=`<div class="mb"><p class="hotk"><span>${esc(h.e)}</span></p>${t?`<h3 style="margin:0 0 6px">📘 ${esc(t.name)}</h3><div>${fmt(t.body)}</div>${t.ex?`<div style="color:var(--sub);margin-top:6px">예) ${fmt(t.ex)}</div>`:''}`:`<div>📘 ${fmt(h.cn)}</div>`}<div class="row"><button class="ghost hcl">닫기</button></div></div>`;
+  const m=document.createElement('div');m.className='modal hot';m.innerHTML=`<div class="mb">${h.tx?'':`<p class="hotk"><span>${esc(h.e)}</span></p>`}${t?`<h3 style="margin:0 0 6px">📘 ${esc(t.name)}</h3><div>${fmt(t.body)}</div>${t.ex?`<div style="color:var(--sub);margin-top:6px">예) ${fmt(t.ex)}</div>`:''}`:h.tx&&!h.own?`<h3 style="margin:0 0 6px">📘 ${esc(h.e)}</h3><div style="color:var(--sub)">용어 사전에 아직 없는 말이에요.</div>`:h.tx?`<h3 style="margin:0 0 6px">📘 ${esc(h.e)}</h3><div>${fmt(h.cn)}</div>`:`<div>📘 ${fmt(h.cn)}</div>`}<div class="row"><button class="ghost hcl">닫기</button></div></div>`;
   document.body.appendChild(m);m.onclick=e=>{if(e.target===m)m.remove()};m.querySelector('.hcl').onclick=()=>m.remove()}
 /* 🔍 칸을 누르면 뜨는 설명·빈칸 창 (trace와 일반 코드가 같이 씀) */
 function hotPop(h,okMsg,onOk){if(document.querySelector('.modal.hot:not(.ad-out)'))return;const m=document.createElement('div');m.className='modal hot';let si=0,cp=null;const hasQ=h.st.some(s=>s.ans);
