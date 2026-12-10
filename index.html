@@ -404,9 +404,17 @@ div.lk{margin:10px 0 0;color:var(--sub);font-size:14px}.lw.locked{opacity:.45}.l
 .cnote{width:100%;box-sizing:border-box;min-height:0;font-family:inherit;font-size:15px;background:var(--warn-bg);border:1px solid var(--line);resize:vertical}
 html.nomk .cmk{border:0!important;background:none!important;padding:0!important;border-radius:0!important}
 html.nomk .showsp .sp{background:none}html.nomk .showsp .sp::before{content:none}
+/* v283: 내가 짠 코드 속 # 주석을 오른쪽 칸에 그 줄 높이로 */
+.ccw{display:grid;grid-template-columns:minmax(0,1fr)}.ccw.on{grid-template-columns:minmax(0,1fr) minmax(150px,38%)}
+.cca{display:none;position:relative;overflow:hidden;border-left:1px dashed var(--line2);margin-left:6px}.ccw.on .cca{display:block}
+.ccl{position:absolute;left:0;right:0;top:0}
+.cci{position:absolute;left:8px;right:4px;display:block;text-align:left;margin:0;padding:2px 8px;font:13px/1.5 'KoPubWorld Dotum','Malgun Gothic',sans-serif;color:var(--info-ink);background:var(--info-bg);border:1px solid var(--info-line);border-radius:var(--r1);cursor:pointer;word-break:keep-all;overflow-wrap:anywhere}
+.cci::before{content:'';position:absolute;left:-7px;top:8px;border:4px solid transparent;border-right:3px solid var(--info-line)}
+.cci small{color:var(--sub);font-size:11px;margin-right:6px}
+@media(hover:hover){.cci:hover{border-color:var(--focus)}}.cci.on{background:var(--active);border-color:var(--active-line);color:var(--active-ink)}
 </style></head><body>
 <header><button class="ghost" id="tg" onclick="$('#toc').classList.toggle('open')">☰ 목차</button><b id="hm" role="button" tabindex="0" title="처음 화면으로" style="cursor:pointer">🌠 혜성특급</b><span id="acc"></span><span id="tm" class="tmc"></span><div id="hn" role="button" tabindex="0" title="공지 모두 보기"></div><div id="who"></div></header>
-<div id="wrap"><aside id="toc"></aside><main id="app"></main><aside id="side"></aside></div><footer id="ft">배곧해솔중학교 | v282</footer><div id="sv"></div>
+<div id="wrap"><aside id="toc"></aside><main id="app"></main><aside id="side"></aside></div><footer id="ft">배곧해솔중학교 | v283</footer><div id="sv"></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbwLLifk0o9iQ4pEEg1Owk8kzLDZc9b5xhTDTpzSzuRBdgkgqelYvBR_RpcgNHpUBqoA/exec';
 const $=s=>document.querySelector(s),app=$('#app');
@@ -855,7 +863,7 @@ async function contentView(no,act){S.at={sub:S.sub,no,act};here('content',{sub:S
     if(x.free){m.className='msg ok';m.innerHTML='제출 완료! 수정해서 다시 보내셔도 됩니다 ~ '+fmt(x.explain||'');return}
     m.className='msg '+(x.correct?'ok':'no');m.innerHTML=(x.correct?'✅ 정답! ':'❌ 다시 생각해봅시다. ')+fmt(x.explain||'')})}
   if(act==='작성'){const PN=exNum(r.items),NR=asmBlockQs(r.items);box.innerHTML=`<p style="color:var(--sub)">파이썬은 처음 실행할 때 준비하는 데 10~30초 걸려요. 정답을 맞히는 문제가 아니니까, 가만히 있지 말고 뭐라도 해봐요!</p>`+r.items.map((i,n)=>{if(EXQ.test(i.text))return exBox(i);if(ASMQ.test(i.text))return asmBox(i);n=PN[n];const s=sv(i.q),g=stpG(i.text),sk=g!=null?r.items.filter(x=>stpG(x.text)===g).indexOf(i)+1:0;return `<div class="box" data-q="${i.q}"${sk?` data-stp="${sk}" data-stg="${esc(g)}"`:''}><h3>문제 ${n+1}${i.title?' | '+esc(i.title):''}${sk?` <span class="stpb">${sk}단계</span>`:''}</h3>${sk>1?`<p class="stpn">⬇ ${sk-1}단계 코드가 이어져 내려와요. ${sk-1}단계를 고치면 여기서 내가 안 건드린 줄만 같이 바뀌어요.</p>`:''}${fmt((sk?String(i.text).replace(STPQ,''):String(i.text)).replace(TPQ,'').replace(ASMS,'').replace(CPYQ,''))}
-  <div class="tr2${i.hasSample?'':' one'}"><div class="tp"><h4>내가 짠 코드</h4><textarea spellcheck="false">${esc(s?s.answer:i.start||'')}</textarea><div class="row">${NR.has(i.q)?'':'<button class="ghost run">▶ 실행</button>'}<button class="main sub">저장</button>${String(i.hint||'').trim()?'<button class="ghost hb"></button>':''}</div><div class="hl"></div>${!i.hasSample&&S.user&&S.user.role==='관리자'?'<p style="color:var(--sub);font-size:12px;margin:6px 0">※ 관리자에게만 보이는 안내: 이 문제는 예시 코드가 비어 있어서 오른쪽 칸이 없어요. 응용해보기 시트의 <b>예시코드</b> 열 제목과 칸을 확인하세요.</p>':''}<pre class="out" style="display:none"></pre><div class="msg ${s&&s.ok?'ok':(s&&!s.submitted?'wait':'')}">${s&&s.ok?'저장해 둔 코드예요':(s&&!s.submitted?'이어서 쓰던 코드가 있어요 (아직 저장 전)':'')}</div></div>
+  <div class="tr2${i.hasSample?'':' one'}"><div class="tp"><h4>내가 짠 코드</h4><div class="ccw"><textarea spellcheck="false">${esc(s?s.answer:i.start||'')}</textarea><div class="cca"><div class="ccl"></div></div></div><div class="row">${NR.has(i.q)?'':'<button class="ghost run">▶ 실행</button>'}<button class="main sub">저장</button>${String(i.hint||'').trim()?'<button class="ghost hb"></button>':''}</div><div class="hl"></div>${!i.hasSample&&S.user&&S.user.role==='관리자'?'<p style="color:var(--sub);font-size:12px;margin:6px 0">※ 관리자에게만 보이는 안내: 이 문제는 예시 코드가 비어 있어서 오른쪽 칸이 없어요. 응용해보기 시트의 <b>예시코드</b> 열 제목과 칸을 확인하세요.</p>':''}<pre class="out" style="display:none"></pre><div class="msg ${s&&s.ok?'ok':(s&&!s.submitted?'wait':'')}">${s&&s.ok?'저장해 둔 코드예요':(s&&!s.submitted?'이어서 쓰던 코드가 있어요 (아직 저장 전)':'')}</div></div>
   ${i.hasSample?`<div class="tp"><h4>내 예시 코드</h4><div class="sm"><p style="margin:0 0 8px;color:var(--sub)">내가 알려 주는 비밀번호를 입력하면 열려요.</p><div class="row"><input type="password" class="sp2" placeholder="비밀번호" autocomplete="off" style="max-width:200px"><button class="main sk">열기</button></div><div class="err se"></div></div></div>`:''}</div></div>`}).join('');
     box.querySelectorAll('.box').forEach(bx=>{const it=r.items.find(x=>String(x.q)===bx.dataset.q);if(bx.dataset.asm)return asmInit(bx,it,r.items,no,act,r);const ta=bx.querySelector('textarea:not(.cnote)'),out=bx.querySelector('.out'),m=bx.querySelector('.msg');
       const hb=bx.querySelector('button.hb');if(hb){const hs=String(it.hint).split(/\r?\n---\r?\n/).map(x=>x.trim()).filter(Boolean),hl=bx.querySelector('.hl');let hn=0;
@@ -867,7 +875,7 @@ async function contentView(no,act){S.at={sub:S.sub,no,act};here('content',{sub:S
           try{sessionStorage.setItem(sk,p0)}catch(e){}sm.className='sm opened';sm.innerHTML=`<pre style="margin:0">${esc(String(x.code).replace(/^\s*```[^\n]*\n/,'').replace(/\n?\s*```\s*$/,''))}</pre>`};
         bx.querySelector('.sk').onclick=()=>{if(pw.value.trim())open(pw.value.trim())};pw.addEventListener('keydown',e=>{if(e.key==='Enter')bx.querySelector('.sk').click()});
         let sv0=null,lk0=null;try{sv0=sessionStorage.getItem(sk);lk0=sessionStorage.getItem(sk+'|L')}catch(e){}if(lk0&&!(S.user&&S.user.role==='관리자'))lockMsg();else if(sv0!=null||(S.user&&S.user.role==='관리자'))open(sv0||'',true)}
-      ta.onkeydown=e=>{if(e.key==='Tab'){e.preventDefault();document.execCommand('insertText',false,'    ')}};
+      ta.onkeydown=e=>{if(e.key==='Tab'){e.preventDefault();document.execCommand('insertText',false,'    ')}};ccInit(ta);
       const rb=bx.querySelector('.run');if(rb)rb.onclick=async()=>{out.style.display='block';out.textContent='실행 중...';try{putOut(out,await runPy(defWrap(ta),it.ins[0])||'(출력 없음)')}catch(e){out.textContent='파이썬을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'}};
       bx.querySelector('.sub').onclick=async()=>{const b=bx.querySelector('.sub');if(!ta.value.trim()){m.className='msg no';m.textContent='코드를 먼저 써보세요 !!';return}b.disabled=true;m.className='msg wait';m.textContent='저장 중...';
         const x=await api('submit',{no,act,q:it.q,answer:ta.value,ok:true});b.disabled=false;if(x.error){m.className='msg no';m.textContent=x.error;return}rec(no,act,it.q,ta.value,true);m.className='msg ok';m.textContent='저장 완료! 수정해서 다시 저장하셔도 됩니다 ~'}});stpInit(box,no,q=>!!sv(q));cpyInit(box,r,no,q=>!!sv(q))}if(act!=='개념')tpApply(box,r.items);noteBind(box,act,r,no)}
@@ -932,6 +940,25 @@ function merge3(base,mine,theirs){const B=base.split('\n'),M=mine.split('\n'),T=
   ops.sort((x,y)=>y.f-x.f||y.t-x.t).forEach(o=>M.splice(o.f,o.t-o.f,...o.l));return M.join('\n')}
 /* v272: [복사:문제번호] — 그 문제에서 짠 코드를 그대로 복사해 와서 고쳐 쓰는 문항. 학생이 이 칸을 직접 고치기 전까지는 원래 문제를 고치면 같이 바뀌고(연동),
    한 번 고치면 그때부터 따로 움직임(이 기기에 localStorage 'cpy|…'로 기억, 저장해 둔 코드가 있으면 이미 따로). [복사]만 쓰면 바로 앞 문제 */
+/* v283: 내가 짠 코드 속 # 주석을 오른쪽 칸에 그 줄 높이에 맞춰 보여 줘요. 오른쪽 주석을 누르면 왼쪽 그 줄로 가서 줄 전체가 골라져요.
+   코드(저장·실행)는 그대로이고, 다시 그리기는 입력이 멈추고 0.3초 뒤에만 해요 (타이핑·들여쓰기 동작은 건드리지 않음) */
+function ccHash(l){let q='';for(let i=0;i<l.length;i++){const c=l[i];if(q){if(c==='\\')i++;else if(c===q)q=''}else if(c==='"'||c==="'")q=c;else if(c==='#')return i}return -1}
+function ccMr(){let m=document.getElementById('ccmr');if(!m){m=document.createElement('div');m.id='ccmr';m.setAttribute('aria-hidden','true');m.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre-wrap;overflow-wrap:break-word;border:0;box-sizing:border-box';document.body.appendChild(m)}return m}
+function ccInit(ta){const w=ta.closest('.ccw');if(!w)return;const ls=w.querySelector('.ccl');let tm=0,tops=[],cur=-1;
+  const draw=()=>{const L=ta.value.split('\n'),C=[];L.forEach((l,i)=>{const k=ccHash(l);if(k<0)return;const t=l.slice(k).replace(/^#+\s*/,'').trim();if(t)C.push({i,t})});
+    w.classList.toggle('on',C.length>0);if(!C.length){ls.innerHTML='';tops=[];return}if(!ta.clientWidth)return;
+    const cs=getComputedStyle(ta),mr=ccMr();['fontFamily','fontSize','lineHeight','letterSpacing','tabSize','wordBreak','paddingTop','paddingLeft','paddingRight'].forEach(p=>mr.style[p]=cs[p]);mr.style.width=ta.clientWidth+'px';
+    mr.innerHTML=L.map(l=>`<div>${esc(l)||'&#8203;'}</div>`).join('');const bt=parseFloat(cs.borderTopWidth)||0;tops=[...mr.children].map(d=>d.offsetTop+bt);mr.innerHTML='';
+    ls.innerHTML=C.map(c=>`<button type="button" class="cci${c.i===cur?' on':''}" data-l="${c.i}" title="${c.i+1}번째 줄로 가기"><small>${c.i+1}줄</small>${esc(c.t)}</button>`).join('');
+    let pb=-1e9;ls.querySelectorAll('.cci').forEach(b=>{const y=Math.max(tops[+b.dataset.l],pb+2);b.style.top=y+'px';pb=y+b.offsetHeight});scr()};
+  const scr=()=>{ls.style.transform=`translateY(${-ta.scrollTop}px)`};
+  const later=()=>{clearTimeout(tm);tm=setTimeout(draw,300)};
+  const mark=i=>{cur=i;ls.querySelectorAll('.cci').forEach(b=>b.classList.toggle('on',+b.dataset.l===i))};
+  ta.addEventListener('input',later);ta.addEventListener('cpyupd',later);ta.addEventListener('scroll',scr);
+  ta.addEventListener('click',()=>mark(ta.value.slice(0,ta.selectionStart).split('\n').length-1));
+  ls.onclick=e=>{const b=e.target.closest('.cci');if(!b)return;const i=+b.dataset.l,L=ta.value.split('\n');if(i>=L.length)return;let s0=0;for(let k=0;k<i;k++)s0+=L[k].length+1;
+    ta.focus({preventScroll:true});ta.setSelectionRange(s0,s0+L[i].length);ta.scrollTop=Math.max(0,(tops[i]||0)-ta.clientHeight/3);scr();mark(i)};
+  if(window.ResizeObserver){let w0=-1;new ResizeObserver(()=>{if(ta.clientWidth!==w0){w0=ta.clientWidth;later()}}).observe(ta)}draw()}
 const CPYQ=/\[\s*복사\s*(?:[:：]\s*(\d+))?\s*\]/;
 function cpyInit(box,r,no,has){const PN=exNum(r.items),ta=bx=>bx.querySelector('textarea:not(.cnote)');
   r.items.forEach((it,k)=>{const m=CPYQ.exec(String(it.text||''));if(!m||EXQ.test(it.text))return;
@@ -940,7 +967,7 @@ function cpyInit(box,r,no,has){const PN=exNum(r.items),ta=bx=>bx.querySelector('
     const t=ta(bx),st=ta(sx),key=`cpy|${S.user.id}|${S.sub}|${no}|${it.q}`,nt=document.createElement('p');nt.className='stpn';
     let off=has(it.q);try{if(localStorage.getItem(key)==='1')off=true}catch(e){}
     const say=()=>{nt.textContent=off?`✂ 문제 ${n+1}번 코드에서 복사해 와서 고친 코드예요. 이제 문제 ${n+1}번을 고쳐도 여기는 안 바뀌어요.`:`🔗 문제 ${n+1}번 코드를 그대로 복사해 왔어요. 여기를 고치기 전까지는 문제 ${n+1}번을 고치면 같이 바뀌어요.`};say();
-    t.closest('.tp').insertBefore(nt,t);
+    t.closest('.tp').insertBefore(nt,t.closest('.ccw')||t);
     const pull=()=>{if(off)return;if(st.value!==t.value){t.value=st.value;t.dispatchEvent(new CustomEvent('cpyupd'))}};
     st.addEventListener('input',pull);st.addEventListener('cpyupd',pull);
     t.addEventListener('input',e=>{if(off||!(e.isTrusted||e.fromAsm))return;off=true;try{localStorage.setItem(key,'1')}catch(_){}say()});
