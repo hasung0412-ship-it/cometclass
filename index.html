@@ -414,7 +414,7 @@ html.nomk .showsp .sp{background:none}html.nomk .showsp .sp::before{content:none
 @media(hover:hover){.cci:hover{border-color:var(--focus)}}.cci.on{background:var(--active);border-color:var(--active-line);color:var(--active-ink)}
 </style></head><body>
 <header><button class="ghost" id="tg" onclick="$('#toc').classList.toggle('open')">☰ 목차</button><b id="hm" role="button" tabindex="0" title="처음 화면으로" style="cursor:pointer">🌠 혜성특급</b><span id="acc"></span><span id="tm" class="tmc"></span><div id="hn" role="button" tabindex="0" title="공지 모두 보기"></div><div id="who"></div></header>
-<div id="wrap"><aside id="toc"></aside><main id="app"></main><aside id="side"></aside></div><footer id="ft">배곧해솔중학교 | v284</footer><div id="sv"></div>
+<div id="wrap"><aside id="toc"></aside><main id="app"></main><aside id="side"></aside></div><footer id="ft">배곧해솔중학교 | v285</footer><div id="sv"></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbwLLifk0o9iQ4pEEg1Owk8kzLDZc9b5xhTDTpzSzuRBdgkgqelYvBR_RpcgNHpUBqoA/exec';
 const $=s=>document.querySelector(s),app=$('#app');
@@ -990,6 +990,22 @@ const ASMQ=/\[\s*조립\s*\]/,ASMS=/\[\s*시작\s*\]/, /* v266: 문제 칸에 [�
 /* v273: 조립 블록이 되는 문항(같은 대주제·[조립] 있는 차시)은 단독 실행 버튼이 없음 — 블록만 보면 실행이 안 되는 경우가 많아서 */
 function asmBlockQs(items){const S2=new Set();if(!items.some(x=>ASMQ.test(x.text)))return S2;const TL=tpList(items),last={};items.forEach(x=>{const g=stpG(x.text);if(g!=null)last[g]=x});
   items.forEach((a,i)=>{if(!ASMQ.test(a.text))return;items.forEach((x,k)=>{const g=stpG(x.text);if(TL[k]===TL[i]&&x!==a&&!ASMQ.test(x.text)&&!ASMS.test(x.text)&&!EXQ.test(x.text)&&(g==null||last[g]===x))S2.add(x.q)})});return S2}
+/* v285: 학생 블록 코드의 마지막 줄이 while·for·if·def… 처럼 ':'로 끝나면('# 블록' 줄을 안 써도) 그 아래 4칸 들여쓴 빈 자리를 저절로 만들어요.
+   문자열('a:b')·괄호({1:2}, a[1:2])·# 주석 안의 ':'는 안 셈. ':' 뒤에 코드가 있는 한 줄짜리(while x: pass)도 안 셈. 여러 줄에 걸친 조건(괄호·\)도 한 줄로 봄 */
+const ASMKW=/^(?:if|elif|else|for|while|def|class|try|except|finally|with|async|match|case)\b/;
+function asmTail(c){const s=String(c).replace(/\r\n?/g,'\n');let i=0,dep=0,q=null,ls=0,cur='',lines=[];const n=s.length,end=()=>{lines.push({at:ls,t:cur});cur=''};
+  while(i<n){const ch=s[i];
+    if(q){if(ch==='\\'){i+=2;continue}if(s.startsWith(q,i)){i+=q.length;q=null;cur+='S';continue}if(ch==='\n'&&q.length===1){q=null;cur+='S'}else{i++;continue}} // 문자열 안은 'S' 한 글자로
+    if(ch==='#'){while(i<n&&s[i]!=='\n')i++;continue}
+    if(ch==='"'||ch==="'"){q=s.startsWith(ch.repeat(3),i)?ch.repeat(3):ch;i+=q.length;continue}
+    if(ch==='\\'&&s[i+1]==='\n'){i+=2;cur+=' ';continue}
+    if('([{'.includes(ch))dep++;else if(')]}'.includes(ch))dep=Math.max(0,dep-1);
+    if(ch==='\n'){if(dep){cur+=' ';i++;continue}end();i++;ls=i;continue}
+    cur+=ch;i++}
+  if(q)return null;end(); // 끝나지 않은 문자열이면 안 셈
+  const L=lines.filter(x=>x.t.trim()).pop();if(!L||dep)return null;const t=L.t.trim();
+  if(!ASMKW.test(t)||!/:$/.test(t)||/^lambda\b/.test(t))return null;
+  const ind=(s.slice(L.at).match(/^[ \t]*/)[0]).replace(/\t/g,'    ').length;return {ind:ind+4}}
 const asmName=(i,k)=>{const t=String(i.title||'').trim();return `문제 ${k+1}`+(t?' · '+(t.length>22?t.slice(0,22)+'…':t):'')};
 function asmBox(i){return `<div class="box asm" data-q="${i.q}" data-asm="1"><h3>조립하기</h3>${fmt(String(i.text).replace(TPQ,'').replace(ASMQ,''))}
   <div class="asw"><div><h4>내 블록 <small>(클릭하면 붙어요)</small></h4><div class="achips"></div><h4>입력값</h4><textarea class="ain" spellcheck="false" style="min-height:90px" placeholder="input()에 차례로 들어갈 값 (한 줄에 하나)">${esc(i.ins&&i.ins[0]||'')}</textarea></div>
@@ -1031,7 +1047,7 @@ function asmInit(bx,it,items,no,act,r){const NT=r&&(r.notes=r.notes||{});
   const ch=bx.querySelector('.achips'),stk=bx.querySelector('.astk'),out=bx.querySelector('.out'),cd=bx.querySelector('.acd'),m=bx.querySelector('.msg');
   const col=b=>ASMC[bl.indexOf(b)%ASMC.length],B=q=>bl.find(b=>b.q===q);
   const pc=(t,c,bg,ctl,sk)=>`<div class="apc"><div class="aph" style="background:${bg}">${t}${ctl||''}</div><pre${sk?` data-nk="${sk}"`:''}>${(sk?bh(c,sk):esc(c))||'<span style="color:var(--sub)">(아직 비어 있어요)</span>'}</pre></div>`;
-  const spec=n=>{if(n.f!=null)return FR[n.f];const o=slp(code(B(n.q)).split('\n'));if(!o.sl.length){if(n.k){const K=n.k.flat();delete n.k;return K.length?{spill:K}:null}return null} // 학생 블록에 '# 블록' 줄이 있으면 그 블록도 틀처럼 빈 자리를 가짐
+  const spec=n=>{if(n.f!=null)return FR[n.f];const cc=code(B(n.q)).replace(/\r/g,'');let o=slp(cc.split('\n'));const au=!o.sl.length&&asmTail(cc);if(au)o={seg:[cc.replace(/^\t+/gm,t=>'    '.repeat(t.length)),''],sl:[{ind:au.ind,name:''}]};if(!o.sl.length){if(n.k){const K=n.k.flat();delete n.k;return K.length?{spill:K}:null}return null} // 학생 블록에 '# 블록' 줄이 있으면 그 블록도 틀처럼 빈 자리를 가짐
     n.k=n.k||[];while(n.k.length<o.sl.length)n.k.push([]);if(n.k.length>o.sl.length)n.k[o.sl.length-1].push(...n.k.splice(o.sl.length).flat());return o};
   const gen=n=>{const f=spec(n);if(!f||f.spill)return code(B(n.q));const sb=(x,j)=>n.f!=null?bsub(x,'f'+n.f+'.'+j):x,o=[sb(f.seg[0],0)];f.sl.forEach((s,j)=>{const inn=n.k[j].map(gen).filter(x=>x.trim()).join('\n');o.push(inn.trim()?indt(inn,s.ind):s.imp?'':' '.repeat(s.ind)+'pass',sb(f.seg[j+1],j+1))});return o.filter(x=>x.trim()).join('\n')};
   const all=()=>[bsub(head,'h'),...ord.map(gen),bsub(tail,'t')].filter(x=>x.trim()).join('\n\n');
@@ -1066,6 +1082,7 @@ function asmInit(bx,it,items,no,act,r){const NT=r&&(r.notes=r.notes||{});
       if(src){src.value=ab.value;const ev=new Event('input',{bubbles:true});ev.fromAsm=1;src.dispatchEvent(ev)}if(cd.style.display!=='none')cd.textContent=all();return}
     const i=e.target.closest&&e.target.closest('.asb');if(!i)return;BV[i.dataset.b]=i.value;try{localStorage.setItem(bk,JSON.stringify(BV))}catch(_){}
     i.style.width=asbW(i.value,i.placeholder);i.classList.remove('ok','no');const c=bcls(i.dataset.ans,i.value).trim();if(c)i.classList.add(c);if(cd.style.display!=='none')cd.textContent=all()});
+  stk.addEventListener('focusout',e=>{const ab=e.target.classList&&e.target.classList.contains('abe')&&e.target;if(ab&&(asmTail(ab.value)||ab.value.split('\n').some(l=>SL.test(l))))setTimeout(draw,0)}); // v285: 조립대에서 고친 블록이 ':'로 끝나게 되면 칸을 떠날 때 빈 자리를 보여 줌
   draw();
   /* v280: 예전엔 마우스가 조립 상자에 들어올 때마다(pointerenter) 다시 그렸는데, 마우스를 빨리 옮기며 누르거나 스크롤 직후 누르면
      누르는 순간 버튼이 새로 바뀌어서 그 클릭이 사라졌어요. 이제는 위 문제 칸의 블록 코드를 고칠 때(입력 멈추고 0.3초 뒤)에만 다시 그려요 */
