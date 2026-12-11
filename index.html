@@ -414,7 +414,7 @@ html.nomk .showsp .sp{background:none}html.nomk .showsp .sp::before{content:none
 @media(hover:hover){.cci:hover{border-color:var(--focus)}}.cci.on{background:var(--active);border-color:var(--active-line);color:var(--active-ink)}
 </style></head><body>
 <header><button class="ghost" id="tg" onclick="$('#toc').classList.toggle('open')">☰ 목차</button><b id="hm" role="button" tabindex="0" title="처음 화면으로" style="cursor:pointer">🌠 혜성특급</b><span id="acc"></span><span id="tm" class="tmc"></span><div id="hn" role="button" tabindex="0" title="공지 모두 보기"></div><div id="who"></div></header>
-<div id="wrap"><aside id="toc"></aside><main id="app"></main><aside id="side"></aside></div><footer id="ft">배곧해솔중학교 | v286</footer><div id="sv"></div>
+<div id="wrap"><aside id="toc"></aside><main id="app"></main><aside id="side"></aside></div><footer id="ft">배곧해솔중학교 | v287</footer><div id="sv"></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbwLLifk0o9iQ4pEEg1Owk8kzLDZc9b5xhTDTpzSzuRBdgkgqelYvBR_RpcgNHpUBqoA/exec';
 const $=s=>document.querySelector(s),app=$('#app');
@@ -734,9 +734,9 @@ const cmk=h=>h.replace(CMK,(m,t,o)=>{const v=cmkV(o);if(!v)return m;const bg=`ba
 function fx(s){const st=[],lk=[];s=s.replace(/`([^`\n]+)`/g,(m,c)=>{st.push(c);return '\u0001'+(st.length-1)+'\u0001'});
   s=s.replace(/\[\s*링크\s*[:：]\s*([^|\]]*?)\s*\|\s*(https?:\/\/[^\s"'<>\]|]+)\s*\]/g,(m,t,u)=>{lk.push(`<a class='lk' href='${u}' target='_blank' rel='noopener noreferrer'>${t||u}</a>`);return '\u0002'+(lk.length-1)+'\u0002'});
   s=s.replace(/\[\s*용어\s*[:：]\s*([^|\]]+?)\s*(?:\|\s*([^\]]*?)\s*)?\]/g,(m,t,c)=>{TMS.push({e:unesc(t),cn:unesc(c||t),tx:1,own:!!c});return `<span class='hotc tm' onclick='conceptPop(TMS[${TMS.length-1}])'>${t}</span>`}); // [용어:글자] 또는 [용어:글자|사전 이름 또는 설명] = 누르면 설명 창
-  s=s.replace(/\[\s*색\s*[:：]([^|\]]+)\|([^\]]*)\]/g,(m,c,x)=>{const v=colr(c,PAL);return v?`<span style='color:${v}'>${bx(x)}</span>`:m})
-    .replace(/\[\s*형광\s*[:：]([^|\]]+)\|([^\]]*)\]/g,(m,c,x)=>{const v=colr(c,HL);return v?`<mark style='background:${v};border-radius:4px;padding:0 3px'>${bx(x)}</mark>`:m})
-    .replace(/\[\s*(크게|작게)\s*[:：]([^\]]*)\]/g,(m,k,x)=>`<span style='font-size:${k==='크게'?'1.3em':'.85em'}'>${bx(x)}</span>`)
+  s=s.replace(/\[\s*색\s*[:：]([^|\]]+)\|((?:[^\[\]]|\[[^\[\]]*\])*)\]/g,(m,c,x)=>{const v=colr(c,PAL);return v?`<span style='color:${v}'>${bx(x)}</span>`:m})
+    .replace(/\[\s*형광\s*[:：]([^|\]]+)\|((?:[^\[\]]|\[[^\[\]]*\])*)\]/g,(m,c,x)=>{const v=colr(c,HL);return v?`<mark style='background:${v};border-radius:4px;padding:0 3px'>${bx(x)}</mark>`:m})
+    .replace(/\[\s*(크게|작게)\s*[:：]((?:[^\[\]]|\[[^\[\]]*\])*)\]/g,(m,k,x)=>`<span style='font-size:${k==='크게'?'1.3em':'.85em'}'>${bx(x)}</span>`)
     .replace(/\[\s*(?:글꼴|서체)\s*[:：]\s*(강원|교보)\s*\|((?:[^\[\]]|\[[^\[\]]*\])*)\]/g,(m,k,x)=>`<span style='font-family:${k==='강원'?'GangwonEduSaeeum':'KyoboHand'},KoPubWorld Dotum,sans-serif;font-size:${k==='강원'?'1.2em':'1.05em'}'>${bx(x)}</span>`) // 안에 [입력:] 같은 [ ] 한 겹은 그대로 두고 뒤에서 처리, 교보체는 글자가 커 보여서 조금 작게
     .replace(/^([ \t]*)\*\*([^*\n]+?)\*\*[ \t]*$/gm,'$1<b class=sh>$2</b>').replace(/\*\*([^*\n]+?)\*\*/g,'<b class=hb>$1</b>').replace(/__([^_\n]+?)__/g,'<u>$1</u>').replace(/~~([^~\n]+?)~~/g,'<s>$1</s>');
   return s.replace(/\u0001(\d+)\u0001/g,(m,i)=>`<code class='ic'>${st[i]}</code>`).replace(/\u0002(\d+)\u0002/g,(m,i)=>lk[i])}
@@ -909,7 +909,8 @@ function mkTog(){const off=document.documentElement.classList.toggle('nomk');try
 /* 문항 사이 설명: 해석해보기·응용해보기 문제 칸에 [설명]을 쓰면 문제가 아니라 설명 글로 보여요(번호·답칸 없음, 진도 계산에서도 빠짐 — Code.gs v147). 제목 칸이 있으면 위에 제목 */
 const EXQ=/\[\s*설명\s*\]/;
 /* v267: 문제 칸에 [대주제:이름]을 쓴 문항 위에 대주제 제목 줄이 생기고, 다음 [대주제:]가 나올 때까지 같은 대주제예요. 조립 문항은 같은 대주제의 블록만 가져와요 */
-const TPQ=/\[\s*대주제\s*[:：]\s*([^\]]*)\]\s*\n?/,tpList=items=>{let c;return items.map(x=>{const m=TPQ.exec(String(x.text));if(m)c=m[1].trim();return c})};
+/* v287: 대주제 이름 안에 [심화]처럼 [ ]가 한 겹 있어도 됨 ([색:]·[형광:]·[크게:]·[작게:] 글자 칸도 같음) */
+const TPQ=/\[\s*대주제\s*[:：]\s*((?:[^\[\]]|\[[^\[\]]*\])*)\]\s*\n?/,tpList=items=>{let c;return items.map(x=>{const m=TPQ.exec(String(x.text));if(m)c=m[1].trim();return c})};
 function tpApply(box,items){const TL=tpList(items);if(TL.every(x=>x==null))return;let cur=null,inn=null; // 개념익히기 섹터(details.sec)와 같은 모양: 제목을 누르면 열고 닫음, 처음엔 닫혀 있음
   const E=[...box.children].filter(e=>e.classList.contains('box')||e.classList.contains('exb')); // 문항 순서대로 상자를 찾음(문항 번호가 겹치거나 비어 있어도 안전)
   if(E.length!==items.length)return;
