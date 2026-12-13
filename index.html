@@ -321,7 +321,7 @@ div.lk{margin:10px 0 0;color:var(--sub);font-size:14px}.lw.locked{opacity:.45}.l
 .fbr{border-radius:var(--r1);padding:8px 12px;line-height:1.7;word-break:keep-all;white-space:pre-wrap}.fbr.p{background:var(--ok-bg)}.fbr.f{background:var(--warn-bg)}
 .fbans{border-left:4px solid #5d8fd6;background:var(--info-bg);border-radius:var(--r1);padding:6px 12px;line-height:1.7;white-space:pre-wrap;word-break:keep-all;margin-bottom:6px}.fbp{white-space:pre-wrap;word-break:keep-all;line-height:1.7;font-family:inherit;margin:8px 0 0}
 .fbc{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:var(--r1);padding:4px 12px;margin:0 6px 6px 0;cursor:pointer;width:auto!important;white-space:nowrap}.fbc input{width:auto!important;margin:0}.fbc:has(input:checked){background:var(--ok-bg)}.fbc:has(input[data-p="피드백"]:checked){background:var(--warn-bg)}
-.fbliw{display:flex;align-items:center;border-bottom:1px solid var(--line)}.fbliw:last-child{border-bottom:0}.fbliw .fbli{flex:1;border-bottom:0}.fbqr{flex:none;background:none;border:0;color:var(--no-ink);font:inherit;font-size:13px;padding:6px 8px;cursor:pointer;border-radius:var(--r1)}.fbqr.ask{background:var(--no-ink);color:#fff;font-weight:bold}
+.fbliw{display:flex;align-items:center;border-bottom:1px solid var(--line)}.fbliw:last-child{border-bottom:0}.fbliw .fbli{flex:1;border-bottom:0}.fbqr{flex:none;background:none;border:0;color:var(--no-ink);font:inherit;font-size:13px;padding:6px 8px;cursor:pointer;border-radius:var(--r1)}.fbqr.ask{background:var(--no-ink);color:#fff;font-weight:bold}.fbqrs{flex:none;display:flex;flex-direction:column;align-items:stretch}.fbpv{display:block;margin-top:4px;font-size:13px;color:var(--ink);line-height:1.45}.fbpv>span{display:block;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.fbpv i{color:var(--no-ink)}.fbli>span{min-width:0;flex:1}
 .fbli{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px;color:inherit;font:inherit;cursor:pointer;border-radius:var(--r1)}.fbli:last-child{border-bottom:0}.fbli.on{background:var(--active)}.fbcg>summary{cursor:pointer;padding:8px 10px;font-weight:bold;color:var(--sub)}.fbli small{color:var(--sub)}
 .fbn.on{background:#e53935;color:#fff;border-radius:20px;padding:1px 8px;font-size:12px;margin-left:6px;font-weight:bold}
 #fbnote{z-index:60}#fbnote .mb{max-width:380px}#fbnote p{margin:6px 0 10px;line-height:1.6;word-break:keep-all}
@@ -414,7 +414,7 @@ html.nomk .showsp .sp{background:none}html.nomk .showsp .sp::before{content:none
 @media(hover:hover){.cci:hover{border-color:var(--focus)}}.cci.on{background:var(--active);border-color:var(--active-line);color:var(--active-ink)}
 </style></head><body>
 <header><button class="ghost" id="tg" onclick="$('#toc').classList.toggle('open')">☰ 목차</button><b id="hm" role="button" tabindex="0" title="처음 화면으로" style="cursor:pointer">🌠 혜성특급</b><span id="acc"></span><span id="tm" class="tmc"></span><div id="hn" role="button" tabindex="0" title="공지 모두 보기"></div><div id="who"></div></header>
-<div id="wrap"><aside id="toc"></aside><main id="app"></main><aside id="side"></aside></div><footer id="ft">배곧해솔중학교 | v287</footer><div id="sv"></div>
+<div id="wrap"><aside id="toc"></aside><main id="app"></main><aside id="side"></aside></div><footer id="ft">배곧해솔중학교 | v288</footer><div id="sv"></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbwLLifk0o9iQ4pEEg1Owk8kzLDZc9b5xhTDTpzSzuRBdgkgqelYvBR_RpcgNHpUBqoA/exec';
 const $=s=>document.querySelector(s),app=$('#app');
@@ -1802,14 +1802,16 @@ function fbPush(o){FB.seen.add(o.id);let c=$('#fbst');if(!c){c=document.createEl
   d.onclick=e=>{d.remove();if(e.target.closest('.fbsx'))return;if(S.preview){S.preview=false;setWho();showToc(false)}S.atab='menu';fbAdmin(o.id)};c.appendChild(d);while(c.children.length>5)c.firstElementChild.remove()}
 setInterval(fbPoll,10000); // v202: 선생님 화면만 10초마다 (서버는 캐시 숫자만 읽음)setTimeout(fbPoll,3000);
 /* v213: 피드백 요청 화면에서는 오른쪽 아래 알림 대신 목록을 그 자리에서 새로 고침 (쓰고 있던 피드백은 그대로) */
-const fbLiH=(r,o,dn,open)=>`<button class="fbli${open===o.id?' on':''}" data-id="${esc(o.id)}"><span><b>${esc(o.who)}</b><br><small>${esc(String(r.titles[o.task]||o.task).split('|').pop().trim())} · ${o.ver}번째${o.st==='읽는 중'?' · 읽는 중':o.st==='거부'?' · 거부':''}</small></span><small>${esc(dn?o.fat:o.at)}</small></button>`,
-  fbWaitH=(r,open)=>r.wait.length?r.wait.map(o=>`<div class="fbliw">${fbLiH(r,o,0,open)}<button class="fbqr" data-rej="${esc(o.id)}" title="열지 않고 바로 거부">거부</button></div>`).join(''):'<p style="margin:8px">기다리는 요청이 없어요. 10초마다 새로 확인해요.</p>';
+const fbLiH=(r,o,dn,open)=>`<button class="fbli${open===o.id?' on':''}" data-id="${esc(o.id)}"><span><b>${esc(o.who)}</b><br><small>${esc(String(r.titles[o.task]||o.task).split('|').pop().trim())} · ${o.ver}번째${o.st==='읽는 중'?' · 읽는 중':o.st==='거부'?' · 거부':''}</small>${fbPvH(o)}</span><small>${esc(dn?o.fat:o.at)}</small></button>`,
+  fbWaitH=(r,open)=>r.wait.length?r.wait.map(o=>`<div class="fbliw">${fbLiH(r,o,0,open)}<span class="fbqrs"><button class="fbqr" data-rej="${esc(o.id)}" title="열지 않고 바로 거부 (퇴실 이유)">거부</button><button class="fbqr" data-rej="${esc(o.id)}" data-why="${esc(FB_QR_JUNK)}" title="열지 않고 바로 거부 (성의 없음)">성의 없음</button></span></div>`).join(''):'<p style="margin:8px">기다리는 요청이 없어요. 10초마다 새로 확인해요.</p>';
 const fbByCls=L=>{const m={};L.forEach(o=>(m[o.cls||'']=m[o.cls||'']||[]).push(o));return Object.keys(m).sort((a,b)=>(a===''?1e9:Number(a)||1e8)-(b===''?1e9:Number(b)||1e8)||a.localeCompare(b)).map(k=>[k,m[k]])}; // v225: 최근 피드백을 반별로 (반 안에서는 최근 순 그대로)
 /* v234: 대기 목록에서 열지 않고 바로 거부 (한 번 더 눌러 확인) */
-const FB_QR_WHY='지난 시간에 피드백을 받지 않고 퇴실해서 돌려보냈습니다 !';
-function fbQrBind(root){root.querySelectorAll('.fbqr').forEach(b=>b.onclick=async()=>{const id=b.dataset.rej;
-  if(!b.classList.contains('ask')){b.classList.add('ask');b.textContent='정말 거부?';setTimeout(()=>{if(b.isConnected&&!b.disabled){b.classList.remove('ask');b.textContent='거부'}},3000);return}
-  b.disabled=true;b.textContent='...';const s=await api('fbReject',{id,why:FB_QR_WHY});if(s.error){b.disabled=false;b.classList.remove('ask');b.textContent='거부';toast(s.error);return}
+const FB_QR_WHY='지난 시간에 피드백을 받지 않고 퇴실해서 돌려보냈습니다 !',FB_QR_JUNK='글을 성의 있게 다시 써서 보내 주세요.';
+/* v288: 대기 목록에서 열지 않고 학생 글·답 앞부분 미리보기 (서버 v171 이상, 예전 서버면 안 보임) */
+const fbPvH=o=>o.pv?`<span class="fbpv">${o.pv.t?`<span>글: ${esc(o.pv.t)}</span>`:''}${(o.pv.a||[]).map((a,i)=>`<span>${i+1}. ${a.trim()?esc(a):'<i>(빈칸)</i>'}</span>`).join('')}</span>`:'';
+function fbQrBind(root){root.querySelectorAll('.fbqr').forEach(b=>b.onclick=async()=>{const id=b.dataset.rej,lb=b.dataset.lb||(b.dataset.lb=b.textContent);
+  if(!b.classList.contains('ask')){b.classList.add('ask');b.textContent='정말 거부?';setTimeout(()=>{if(b.isConnected&&!b.disabled){b.classList.remove('ask');b.textContent=lb}},3000);return}
+  b.disabled=true;b.textContent='...';const s=await api('fbReject',{id,why:b.dataset.why||FB_QR_WHY});if(s.error){b.disabled=false;b.classList.remove('ask');b.textContent=lb;toast(s.error);return}
   toast('바로 돌려보냈어요');if(FB.L)FB.L.wait=FB.L.wait.filter(z=>z.id!==id);const on=app.querySelector('.fbli.on');if(on&&on.dataset.id===id&&$('#fbx'))$('#fbx').click();b.closest('.fbliw').remove();FB.n=FB.L?FB.L.wait.length:FB.n;fbBadge()})}
 function fbListUpd(r){const a=$('#fbal');if(!a)return false;r.wait.forEach(o=>FB.seen.add(o.id));FB.L=r;FB.n=r.wait.length;const on=app.querySelector('.fbli.on'),cur=on?on.dataset.id:'';
   a.innerHTML=fbWaitH(r,cur);a.querySelectorAll('.fbli').forEach(b=>b.onclick=()=>fbOpen(b.dataset.id));fbQrBind(a);fbBadge();return true}
