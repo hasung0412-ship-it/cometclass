@@ -443,7 +443,7 @@ button.rt-resume:hover:not(:disabled){background:var(--accent-h)}
 .rt-act span{flex:1}.rt-act small{font-size:14px;color:var(--sub)}.rt-act.rt-fin small{color:var(--ok-ink)}
 </style></head><body>
 <header><button class="ghost" id="tg" onclick="$('#toc').classList.toggle('open')">☰ 목차</button><b id="hm" role="button" tabindex="0" title="처음 화면으로" style="cursor:pointer">🌠 혜성특급</b><span id="acc"></span><span id="tm" class="tmc"></span><div id="hn" role="button" tabindex="0" title="공지 모두 보기"></div><div id="who"></div></header>
-<div id="wrap"><aside id="toc"></aside><main id="app"></main><aside id="side"></aside></div><footer id="ft">배곧해솔중학교 | v291</footer><div id="sv"></div>
+<div id="wrap"><aside id="toc"></aside><main id="app"></main><aside id="side"></aside></div><footer id="ft">배곧해솔중학교 | v292</footer><div id="sv"></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbwLLifk0o9iQ4pEEg1Owk8kzLDZc9b5xhTDTpzSzuRBdgkgqelYvBR_RpcgNHpUBqoA/exec';
 const $=s=>document.querySelector(s),app=$('#app');
@@ -1638,7 +1638,8 @@ function fbView(w,head,L){const x=[...L].reverse().find(o=>o.res)||L[L.length-1]
     if(x.st==='완료'){fbPop(x);api('fbSeen',{id:x.id});FB.hide=x.id;$('#fbnote')&&$('#fbnote').remove()}return}
   w.innerHTML=`<div class="box">${head}${note}<p>내 피드백을 받지 못한 글이에요.</p><h4 class="fbh">내가 쓴 글</h4><div class="fbans">${esc(x.text)}</div></div>`}
 const fbStuV=()=>S.user&&(S.user.role!=='관리자'||S.preview); // v237: 학생, 또는 학생 화면 미리보기 중인 선생님
-async function fbStu(t,title,I,edit){const w=$('#fbw');if(!w)return;const nv=NAV,r=await api('fbMine',{task:t.id});FB.q=r&&r.ahead!=null?r.ahead:null;if(!w.isConnected||nv!==NAV)return; // v237: 기다리는 사이 화면이 다시 그려졌으면(예전 #fbw) 그리지 않음 → 예전 빈 글 칸이 보내기 버튼을 가로채 '0자'가 뜨던 문제if(r.error)return w.innerHTML=`<div class="box">${esc(r.error)}</div>`;
+async function fbStu(t,title,I,edit){const w=$('#fbw');if(!w)return;const nv=NAV,r=await api('fbMine',{task:t.id});FB.q=r&&r.ahead!=null?r.ahead:null;if(!w.isConnected||nv!==NAV)return; // v237: 기다리는 사이 화면이 다시 그려졌으면(예전 #fbw) 그리지 않음 → 예전 빈 글 칸이 보내기 버튼을 가로채 '0자'가 뜨던 문제
+if(r.error)return w.innerHTML=`<div class="box">${esc(r.error)}</div>`;
   const L=r.list||[],last=L[L.length-1],src=edit||(!last||last.st==='취소'||last.st==='거부')?(last||{}):null,dk='fbd|'+(S.user&&S.user.id)+'|'+t.id;
   const head=`<p class="fbtt"><b>${esc(title||'과제')}</b> · 내가 직접 피드백해요${last&&!src?` <small style="color:var(--sub)">(${last.ver}번째 요청 · ${esc(last.at)})</small>`:''}</p>`;
   if(t.view)return fbView(w,`<p class="fbtt"><b>${esc(title||'과제')}</b> · 받은 피드백 보기</p>`,L);
@@ -1831,7 +1832,8 @@ function fbNote(x){if(x&&FB.hide!==x.id&&$('#mgw')&&fbStuV()){mgClose();MG.best=
   const d=document.createElement('div');d.id='fbnote';d.className='modal';const tt=esc(String(x.title||x.task).split('|').pop().trim());d.innerHTML=`<div class="mb" style="text-align:center">${x.rej?`<h3 style="margin:6px 0">글이 돌아왔어요</h3><p>「${tt}」 피드백이 끝났습니다. 읽어보고 글을 고쳐서 다시 보내세요 ~</p>`:`<h3 style="margin:6px 0">피드백 준비 완료!</h3><p>「${tt}」 피드백 읽고 고쳐보세요 ~</p>`}<div class="row" style="justify-content:center"><button class="main" data-go>지금 보기</button><button class="ghost" data-later>나중에</button></div></div>`;
   document.body.appendChild(d);d.querySelector('[data-go]').onclick=()=>{FB.hide=x.id;fbPopMark(x.id);d.remove();essayView(x.task)};d.querySelector('[data-later]').onclick=()=>{FB.hide=x.id;d.remove()}}
 function fbBadge(){document.querySelectorAll('.fbn').forEach(e=>{e.textContent=FB.n>0?FB.n:'';e.classList.toggle('on',FB.n>0)})}
-async function fbPoll(){if(!S.user||S.user.role!=='관리자'){const c=$('#fbst');if(c)c.remove();FB.seen.clear();FB.n=null;return} // v241: 탭이 숨겨져 있어도 확인 (알림 띄우려고)const r=await api('fbCount');if(!r||r.error||!S.user||S.user.role!=='관리자')return;
+async function fbPoll(){if(!S.user||S.user.role!=='관리자'){const c=$('#fbst');if(c)c.remove();FB.seen.clear();FB.n=null;return} // v241: 탭이 숨겨져 있어도 확인 (알림 띄우려고)
+const r=await api('fbCount');if(!r||r.error||!S.user||S.user.role!=='관리자')return;
   if($('#fbal')||(FB.n==null&&r.n>0)||(FB.n!=null&&r.n!==FB.n))fbArrive();FB.n=r.n;fbBadge()} // v242: 피드백 요청 화면에서는 개수와 상관없이 목록을 매번 새로 받음 (내가 보내는 만큼 새 요청이 와서 개수가 그대로면 안 뜨던 문제)
 /* v199 관리자: 새 피드백 요청이 오면 오른쪽 아래에 알림 (최대 5개, 새 알림이 아래에 붙고 위로 밀려 올라감, 누르면 그 요청 열기) */
 FB.seen=new Set();
@@ -1846,7 +1848,8 @@ async function fbArrive(){const r=await api('fbList');if(!r||r.error||!S.user||S
 function fbPush(o){FB.seen.add(o.id);let c=$('#fbst');if(!c){c=document.createElement('div');c.id='fbst';document.body.appendChild(c)}
   const d=document.createElement('div');d.className='fbsi';d.innerHTML=`<button class="fbsx" title="닫기">×</button><b>${esc(o.who)}</b> 학생으로부터 피드백 요청이 도착했습니다. <small>[${esc(String(o.at).slice(-5))}]</small>`;
   d.onclick=e=>{d.remove();if(e.target.closest('.fbsx'))return;if(S.preview){S.preview=false;setWho();showToc(false)}S.atab='menu';fbAdmin(o.id)};c.appendChild(d);while(c.children.length>5)c.firstElementChild.remove()}
-setInterval(fbPoll,10000); // v202: 선생님 화면만 10초마다 (서버는 캐시 숫자만 읽음)setTimeout(fbPoll,3000);
+setInterval(fbPoll,10000); // v202: 선생님 화면만 10초마다 (서버는 캐시 숫자만 읽음)
+setTimeout(fbPoll,3000);
 /* v213: 피드백 요청 화면에서는 오른쪽 아래 알림 대신 목록을 그 자리에서 새로 고침 (쓰고 있던 피드백은 그대로) */
 const fbLiH=(r,o,dn,open)=>`<button class="fbli${open===o.id?' on':''}" data-id="${esc(o.id)}"><span><b>${esc(o.who)}</b><br><small>${esc(String(r.titles[o.task]||o.task).split('|').pop().trim())} · ${o.ver}번째${o.st==='읽는 중'?' · 읽는 중':o.st==='거부'?' · 거부':''}</small>${fbPvH(o)}</span><small>${esc(dn?o.fat:o.at)}</small></button>`,
   fbWaitH=(r,open)=>r.wait.length?r.wait.map(o=>`<div class="fbliw">${fbLiH(r,o,0,open)}<span class="fbqrs"><button class="fbqr" data-rej="${esc(o.id)}" title="열지 않고 바로 거부 (퇴실 이유)">거부</button><button class="fbqr" data-rej="${esc(o.id)}" data-why="${esc(FB_QR_JUNK)}" title="열지 않고 바로 거부 (성의 없음)">성의 없음</button></span></div>`).join(''):'<p style="margin:8px">기다리는 요청이 없어요. 10초마다 새로 확인해요.</p>';
