@@ -449,12 +449,16 @@ button.rt-resume:hover:not(:disabled){background:var(--accent-h)}
 .alr .als i{font-style:normal;font-size:12px;color:var(--faint)}.alr .alw{color:var(--faint);padding:0 2px}
 .alr .als.done{color:var(--ok-ink)}.alr .als.done i{color:var(--ok-ink)}
 .alr .als.cur{background:var(--warn-bg);border-color:var(--warn-ink);color:var(--warn-ink);font-weight:700}.alr .als.cur i{color:var(--warn-ink)}
-.alg .alnow{margin:8px 0 0;font-size:15px;color:var(--ink)}.alg .alnow b{color:var(--warn-ink);margin-right:6px}
+.gbx{margin:10px 0 14px;padding:12px 16px;border-radius:var(--r2);border:1px solid var(--info-line);border-left-width:4px;background:var(--info-bg)}
+.gbx>.gbt{font-weight:700;margin-bottom:6px;color:var(--info-ink)}.gbx.gc{border-color:var(--warn-line);background:var(--warn-bg)}.gbx.gc>.gbt{color:var(--warn-ink)}
+.gbx .gsub{margin:12px 0 4px;font-weight:700;color:var(--ink)}.gbx .gsub:first-of-type{margin-top:2px}
+.gbx .gck{list-style:none;margin:4px 0;padding:0}.gbx .gck li{position:relative;padding:4px 0 4px 26px;line-height:1.9}
+.gbx .gck li::before{content:'';position:absolute;left:2px;top:.75em;width:12px;height:12px;border:2px solid var(--warn-ink);border-radius:3px;opacity:.75}
 .alg .alls{margin:8px 0 0;padding-left:22px;max-height:40vh;overflow:auto}.alg .alls li{margin:4px 0;color:var(--sub)}.alg .alls li b{color:var(--ink);margin-right:6px}
 .alg .alls li.cur,.alg .alls li.cur b{color:var(--warn-ink);font-weight:700}.alg .alls li.done b::after{content:' ✔';color:var(--ok-ink)}
 </style></head><body>
 <header><button class="ghost" id="tg" onclick="$('#toc').classList.toggle('open')">☰ 목차</button><b id="hm" role="button" tabindex="0" title="처음 화면으로" style="cursor:pointer">🌠 혜성특급</b><span id="acc"></span><span id="tm" class="tmc"></span><div id="hn" role="button" tabindex="0" title="공지 모두 보기"></div><div id="who"></div></header>
-<div id="wrap"><aside id="toc"></aside><main id="app"></main><aside id="side"></aside></div><footer id="ft">배곧해솔중학교 | v293</footer><div id="sv"></div>
+<div id="wrap"><aside id="toc"></aside><main id="app"></main><aside id="side"></aside></div><footer id="ft">배곧해솔중학교 | v294</footer><div id="sv"></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbwLLifk0o9iQ4pEEg1Owk8kzLDZc9b5xhTDTpzSzuRBdgkgqelYvBR_RpcgNHpUBqoA/exec';
 const $=s=>document.querySelector(s),app=$('#app');
@@ -919,7 +923,7 @@ async function contentView(no,act){S.at={sub:S.sub,no,act};here('content',{sub:S
     if(x.error){m.className='msg no';m.textContent=x.error;return}rec(no,act,q,a,x.correct);
     if(x.free){m.className='msg ok';m.innerHTML='제출 완료! 수정해서 다시 보내셔도 됩니다 ~ '+fmt(x.explain||'');return}
     m.className='msg '+(x.correct?'ok':'no');m.innerHTML=(x.correct?'✅ 정답! ':'❌ 다시 생각해봅시다. ')+fmt(x.explain||'')})}
-  if(act==='작성'){const PN=exNum(r.items),NR=asmBlockQs(r.items);box.innerHTML=`<p style="color:var(--sub)">파이썬은 처음 실행할 때 준비하는 데 10~30초 걸려요. 정답을 맞히는 문제가 아니니까, 가만히 있지 말고 뭐라도 해봐요!</p>`+r.items.map((i,n)=>{if(EXQ.test(i.text))return exBox(i);if(ASMQ.test(i.text))return asmBox(i);n=PN[n];const s=sv(i.q),g=stpG(i.text),sk=g!=null?r.items.filter(x=>stpG(x.text)===g).indexOf(i)+1:0;return `<div class="box" data-q="${i.q}"${sk?` data-stp="${sk}" data-stg="${esc(g)}"`:''}><h3>문제 ${n+1}${i.title?' | '+esc(i.title):''}${sk?` <span class="stpb">${sk}단계</span>`:''}</h3>${sk>1?`<p class="stpn">⬇ ${sk-1}단계 코드가 이어져 내려와요. ${sk-1}단계를 고치면 여기서 내가 안 건드린 줄만 같이 바뀌어요.</p>`:''}${fmt((sk?String(i.text).replace(STPQ,''):String(i.text)).replace(TPQ,'').replace(ASMS,'').replace(CPYQ,''))}
+  if(act==='작성'){const PN=exNum(r.items),NR=asmBlockQs(r.items);box.innerHTML=`<p style="color:var(--sub)">파이썬은 처음 실행할 때 준비하는 데 10~30초 걸려요. 정답을 맞히는 문제가 아니니까, 가만히 있지 말고 뭐라도 해봐요!</p>`+r.items.map((i,n)=>{if(EXQ.test(i.text))return exBox(i);if(ASMQ.test(i.text))return asmBox(i);n=PN[n];const s=sv(i.q),g=stpG(i.text),sk=g!=null?r.items.filter(x=>stpG(x.text)===g).indexOf(i)+1:0;return `<div class="box" data-q="${i.q}"${sk?` data-stp="${sk}" data-stg="${esc(g)}"`:''}><h3>문제 ${n+1}${i.title?' | '+esc(i.title):''}${sk?` <span class="stpb">${sk}단계</span>`:''}</h3>${sk>1?`<p class="stpn">⬇ ${sk-1}단계 코드가 이어져 내려와요. ${sk-1}단계를 고치면 여기서 내가 안 건드린 줄만 같이 바뀌어요.</p>`:''}${gcFmt((sk?String(i.text).replace(STPQ,''):String(i.text)).replace(TPQ,'').replace(ASMS,'').replace(CPYQ,''))}
   <div class="tr2${i.hasSample?'':' one'}"><div class="tp"><h4>내가 짠 코드</h4><div class="ccw"><textarea spellcheck="false">${esc(s?s.answer:i.start||'')}</textarea><div class="cca"><div class="ccl"></div></div></div><div class="row">${NR.has(i.q)?'':'<button class="ghost run">▶ 실행</button>'}<button class="main sub">저장</button>${String(i.hint||'').trim()?'<button class="ghost hb"></button>':''}</div><div class="hl"></div>${!i.hasSample&&S.user&&S.user.role==='관리자'?'<p style="color:var(--sub);font-size:12px;margin:6px 0">※ 관리자에게만 보이는 안내: 이 문제는 예시 코드가 비어 있어서 오른쪽 칸이 없어요. 응용해보기 시트의 <b>예시코드</b> 열 제목과 칸을 확인하세요.</p>':''}<pre class="out" style="display:none"></pre><div class="msg ${s&&s.ok?'ok':(s&&!s.submitted?'wait':'')}">${s&&s.ok?'저장해 둔 코드예요':(s&&!s.submitted?'이어서 쓰던 코드가 있어요 (아직 저장 전)':'')}</div></div>
   ${i.hasSample?`<div class="tp"><h4>내 예시 코드</h4><div class="sm"><p style="margin:0 0 8px;color:var(--sub)">내가 알려 주는 비밀번호를 입력하면 열려요.</p><div class="row"><input type="password" class="sp2" placeholder="비밀번호" autocomplete="off" style="max-width:200px"><button class="main sk">열기</button></div><div class="err se"></div></div></div>`:''}</div></div>`}).join('');
     box.querySelectorAll('.box').forEach(bx=>{const it=r.items.find(x=>String(x.q)===bx.dataset.q);if(bx.dataset.asm)return asmInit(bx,it,r.items,no,act,r);const ta=bx.querySelector('textarea:not(.cnote)'),out=bx.querySelector('.out'),m=bx.querySelector('.msg');
@@ -987,8 +991,7 @@ function algInit(box,items){const P=items.filter(x=>!EXQ.test(x.text)&&!ASMQ.tes
     const done=s=>!!s.el.querySelector('.msg.ok');
     const draw=()=>{const k=cur+1;w.innerHTML=`<div class="alh"><b>🧭 전체 알고리즘</b><small>${k?`지금 ${k}단계 / 모두 ${st.length}단계`:`모두 ${st.length}단계`}</small><button type="button" class="ghost alt">${open?'목표 접기':'목표 모두 보기'}</button></div>`+
       (open?`<ol class="alls">${st.map((s,j)=>`<li class="${j===cur?'cur':''}${done(s)?' done':''}" data-j="${j}"><b>${esc(s.n)}</b>${esc(s.g)}</li>`).join('')}</ol>`:
-      `<div class="alr">${st.map((s,j)=>`${j?'<span class="alw">→</span>':''}<button type="button" class="als${j===cur?' cur':''}${done(s)?' done':''}" data-j="${j}"><i>${done(s)?'✔':j+1}</i>${esc(s.n)}</button>`).join('')}</div>`+
-      (k?`<p class="alnow"><b>지금 할 일</b>${esc(st[cur].g)}</p>`:''))};
+      `<div class="alr">${st.map((s,j)=>`${j?'<span class="alw">→</span>':''}<button type="button" class="als${j===cur?' cur':''}${done(s)?' done':''}" data-j="${j}"><i>${done(s)?'✔':j+1}</i>${esc(s.n)}</button>`).join('')}</div>`)};
     const go=j=>{const y=st[j].el.getBoundingClientRect().top+scrollY-w.offsetHeight-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head'))||56)-20;scrollTo({top:y,behavior:'smooth'})};
     w.addEventListener('click',e=>{if(e.target.closest('.alt')){open=!open;draw();return}const b=e.target.closest('[data-j]');if(b)go(+b.dataset.j)});
     const E=[...c.children].filter(e=>e!==w&&(e.classList.contains('box')||e.classList.contains('exb')));
@@ -999,6 +1002,15 @@ function algInit(box,items){const P=items.filter(x=>!EXQ.test(x.text)&&!ASMQ.tes
     const d=c.closest('details');if(d)d.addEventListener('toggle',on);
     st.forEach(s=>{const m=s.el.querySelector('.msg');if(m)new MutationObserver(draw).observe(m,{attributes:true,attributeFilter:['class']})});
     draw();pick()})}
+/* v294: 응용해보기 문제 칸 [목표] / [개념 떠올리기] 자동 상자 — [목표]부터 [개념 떠올리기] 전까지 = 파란 '🎯 목표' 상자,
+   [개념 떠올리기]부터 끝까지 = 노란 '💡 개념 떠올리기' 상자. 개념 상자 안 '# 글' 줄은 소제목, '- 글' 줄은 체크리스트처럼 보임. 새 문법 아님(쓰던 글 그대로) */
+const GCQ=/\[\s*(목표|개념\s*떠올리기)\s*\]/;
+function gcList(t){if(/```|\[\s*(분할|상자|표|가운데)/.test(t))return fmt(t); // 여러 줄짜리 문법이 있으면 줄로 나누지 않음
+  const L=t.split('\n'),o=[];let run=[],li=[];const fr=()=>{if(run.join('').trim())o.push(fmt(run.join('\n').replace(/^\s*\n+|\s+$/g,'')));run=[]},fl=()=>{if(li.length)o.push(`<ul class="gck">${li.map(x=>`<li>${fmt(x)}</li>`).join('')}</ul>`);li=[]};
+  L.forEach(l=>{let m;if((m=/^\s*#\s*(.+)$/.exec(l))){fr();fl();o.push(`<div class="gsub">${fmt(m[1].trim())}</div>`)}else if((m=/^\s*-\s*(.*)$/.exec(l))){fr();li.push(m[1])}else{fl();run.push(l)}});fr();fl();return o.join('')}
+function gcFmt(t){t=String(t??'').replace(/\r/g,'');if(!GCQ.test(t))return fmt(t);const P=t.split(new RegExp(GCQ.source,'g'));let o=P[0].trim()?fmt(P[0].replace(/\s+$/,'')):'';
+  for(let i=1;i<P.length;i+=2){const g=/^목표$/.test(P[i]),b=(P[i+1]||'').replace(/^\s*\n+/,'').replace(/^[ \t]+/,'').replace(/\s+$/,'');
+    o+=`<div class="gbx ${g?'gg':'gc'}"><div class="gbt">${g?'🎯 목표':'💡 개념 떠올리기'}</div>${b?(g?fmt(b):gcList(b)):''}</div>`}return o}
 /* v286: 응용해보기 [설명] 문항의 시작코드 칸에 코드가 있으면 설명 아래에 ``` 코드처럼 보여 줌(읽기 전용, 줄 클릭 주석·[[글자|색]] 그대로). 시작코드가 ```run 등으로 시작하면 그 모양 그대로 */
 const exCode=c=>{c=String(c??'');return c.trim()?fmt(/^\s*```/.test(c)?c:'```\n'+c+'\n```'):''};
 const exBox=i=>`<div class="exb" data-q="${i.q}">${i.title?`<h4>${esc(i.title)}</h4>`:''}${fmt(String(i.text).replace(TPQ,'').replace(EXQ,'').replace(/^\s*\n/,''))}${exCode(i.start)}</div>`;
