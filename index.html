@@ -462,9 +462,182 @@ button.rt-resume:hover:not(:disabled){background:var(--accent-h)}
 .alg .avw th,.alg .avw td{text-align:left;border:0;border-top:1px solid var(--line)}.alg .avw th{border-top:0}.alg .avw td{padding:4px 10px;vertical-align:top}.alg .avw td:first-child{white-space:nowrap}
 .alg .avw tr.new td{background:var(--warn-bg);animation:avn 1.6s ease-out}@keyframes avn{from{background:var(--warn-line)}to{background:var(--warn-bg)}}
 .alg .alls li.cur,.alg .alls li.cur b{color:var(--warn-ink);font-weight:700}.alg .alls li.done b::after{content:' ✔';color:var(--ok-ink)}
+/* ===== v296 디자인 레이어 (밤하늘 급행) =====
+   붙이는 곳: <style id="app-style"> 의 맨 끝(마지막 `}` 뒤, 닫는 style 태그 앞). 기능 코드는 그대로예요.
+   빼는 법: 이 블록만 지우면 v295 모양으로 돌아가요.
+   방향: 어두운 밤하늘 바탕에 '혜성'은 노랑 한 가지로만 쓰고, 나머지는 조용하게.
+     - 테두리 대신 면의 밝기 차이로 층을 나눔 (상자 안 상자의 선 겹침 줄임)
+     - 글자 대비 4.5:1 이상으로 올림 (연한 글씨·placeholder·초록 버튼)
+     - 12px 글씨는 13px로 */
+
+:root{
+  --bg:#0e1118;--surface:#161a24;--raise:#1f2432;--code:#121620;--hover:#283044;
+  --ink:#eceff6;--sub:#aeb6c9;--faint:#8c94a9;
+  --line:#2a3142;--line2:#363e53;
+  --accent:#23785a;--accent-h:#1d664c;
+  --r1:8px;--r2:12px;--r3:20px;
+  --glow:rgba(240,192,80,.14);
+}
+
+/* ---- 바탕: 아주 옅은 별빛 ---- */
+body{
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(900px 420px at 88% -120px,rgba(93,130,201,.16),transparent 70%),
+    radial-gradient(1px 1px at 12% 18%,rgba(255,255,255,.35),transparent 60%),
+    radial-gradient(1px 1px at 63% 9%,rgba(255,255,255,.3),transparent 60%),
+    radial-gradient(1.5px 1.5px at 81% 31%,rgba(255,255,255,.25),transparent 60%),
+    radial-gradient(1px 1px at 34% 44%,rgba(255,255,255,.2),transparent 60%),
+    radial-gradient(1px 1px at 92% 63%,rgba(255,255,255,.2),transparent 60%);
+  background-attachment:fixed;
+}
+html{scrollbar-color:#364058 transparent;scrollbar-width:thin}
+::selection{background:rgba(240,192,80,.32);color:#fff}
+
+/* ---- 제목: 혜성 꼬리 한 줄이 이 사이트의 서명 ---- */
+h2{font-size:28px;letter-spacing:-.02em;margin:6px 0 26px}
+main>h2::after,#app>h2::after{content:'';display:block;width:56px;height:3px;margin-top:10px;border-radius:3px;background:linear-gradient(90deg,var(--warn-ink),rgba(240,192,80,0))}
+.narrow h2::after,.fbhd h2::after,.amenu h2::after{display:none}
+
+/* ---- 머리글: 유리처럼, 선은 얇게 ---- */
+header{background:rgba(16,19,27,.78);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+header>b{font-size:21px;letter-spacing:-.01em}
+header>span:not(#tm){font-size:13px}
+#hn{background:rgba(255,255,255,.04);border-color:var(--line)}
+#hn .hd,#hn .hb,#hn .hm{font-size:13px}
+
+/* ---- 버튼 ---- */
+button{border-color:transparent;background:var(--raise);transition:transform .2s var(--ad-out),background-color .15s,box-shadow .2s}
+button.ghost{background:transparent;border-color:var(--line2)}
+@media(hover:hover){button.ghost:hover:not(:disabled){background:var(--hover);border-color:var(--line2)}}
+button.main{box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 6px 16px -8px rgba(35,120,90,.8)}
+button.main:active:not(:disabled){box-shadow:none}
+.chip{border-color:var(--line2)}
+.chip.on{box-shadow:0 0 0 1px var(--active-line) inset}
+
+/* ---- 입력칸 ---- */
+input,textarea,select{background:var(--code);border-color:var(--line2)}
+input::placeholder,textarea::placeholder,.ii::placeholder{color:#8f97ab}
+input:focus,textarea:focus,select:focus{border-color:var(--focus);box-shadow:0 0 0 3px rgba(93,130,201,.22)}
+
+/* ---- 카드: 선 대신 면, 올릴 때 혜성빛 ---- */
+.card{border-color:transparent;background:linear-gradient(180deg,var(--raise),var(--surface));box-shadow:none}
+@media(hover:hover){.card:hover:not(:disabled){background:linear-gradient(180deg,#252c3d,var(--surface));border-color:rgba(240,192,80,.4);box-shadow:0 0 0 1px rgba(240,192,80,.18),0 16px 30px -18px #000}}
+.card>small:first-child{font-size:13px;padding:1px 10px}
+.bar{height:6px;background:#10131b}
+.bar i{background:linear-gradient(90deg,#2f9d78,#7fe0b4)}
+
+/* ---- 문제·본문 상자 ---- */
+.box{border-color:transparent;background:var(--surface);padding:24px 26px;box-shadow:0 0 0 1px rgba(255,255,255,.03) inset}
+.box .box,.tps>div>.box{background:var(--bg);box-shadow:0 0 0 1px var(--line) inset}
+.sbox{border-color:transparent;background:var(--raise)}
+.box.sec{padding:20px 26px}
+details.sec>summary{padding:2px 0}
+details.sec>summary::before{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--raise);font-size:12px}
+details.sec[open]>summary::before{background:var(--warn-bg);color:var(--warn-ink)}
+.tps{background:var(--surface)}
+b.hb{color:#f6d36a}
+
+/* ---- 코드·표 ---- */
+pre,.tp{background:var(--code);box-shadow:0 0 0 1px var(--line) inset}
+pre{border-radius:var(--r2);line-height:1.7}
+.tp h4{font-size:13px;letter-spacing:0}
+.trace{border-color:transparent;background:var(--surface)}
+table{background:var(--surface)}
+th{background:var(--raise)}
+.wrap:has(>table:not(.tb)){border-color:var(--line)}
+
+/* ---- 왼쪽 목차: 지금 위치에 혜성 점 ---- */
+.hasToc #toc{background:linear-gradient(180deg,#141823,#10131b);border-right-color:var(--line)}
+#toc>h4,.sbox h4{font-size:13px;letter-spacing:.02em;color:var(--sub)}
+.tt{border-radius:var(--r1);transition:background-color .15s}
+.tt.cur{background:rgba(255,255,255,.05)}
+.tt.on{background:var(--active);box-shadow:none;position:relative}
+.tt.on::before{content:'';position:absolute;left:-8px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--warn-ink);box-shadow:0 0 0 3px var(--glow),0 0 10px var(--warn-ink)}
+.tl,.ta{border-left-color:var(--line2)}
+.lt .pk{font-size:13px}
+
+/* ---- 오른쪽 칸 ---- */
+#side .sbox{background:var(--surface)}
+.tm2 h4,.nowc,.tmnote,.mbz,.mbg,.mbr{font-size:13px}
+.clk{font-size:21px;letter-spacing:.01em}
+.tmb.on{background:linear-gradient(180deg,#1d3a2e,#17291f)}
+.mbt{background:linear-gradient(180deg,var(--warn-bg),#25220f);border:1px solid var(--warn-line)}
+.mbs{font-family:'GangwonEduSaeeum','KoPubWorld Dotum',sans-serif;font-size:19px;line-height:1.5;font-weight:normal}
+
+/* ---- 차시 노선도(v291) 다듬기 ---- */
+button.rt-resume{background:linear-gradient(100deg,#1f6c52,#2a8a67);box-shadow:0 14px 28px -18px rgba(42,138,103,.9);border-radius:var(--r3)}
+.rt-head{border-radius:var(--r2)}
+@media(hover:hover){.rt-head:hover{background:rgba(255,255,255,.04)}}
+.rt-now .rt-head{background:linear-gradient(90deg,var(--warn-bg),rgba(46,42,23,.35));border-color:rgba(240,192,80,.55)}
+.rt-act{border-color:transparent;background:var(--raise)}
+.rt-meta,.rt-no{font-size:13px}
+
+/* ---- 응용해보기 길잡이·목표 상자 ---- */
+.alg{background:rgba(22,26,36,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-color:var(--line2)}
+.alr .als{font-size:13px}
+.gbx{border-radius:var(--r2)}
+
+/* ---- 창(모달)·알림 ---- */
+.modal{background:rgba(6,8,13,.7)}
+.mb{background:var(--surface);border-color:var(--line2);box-shadow:0 30px 70px -20px #000}
+.toast{background:#f1f3f9;color:#0e1118;font-weight:700}
+
+/* ---- 로그인 ---- */
+.narrow{background:linear-gradient(180deg,var(--raise),var(--surface));border-color:transparent;box-shadow:0 30px 60px -30px #000}
+.lgt{background:var(--code)}
+
+/* ---- 관리자 ---- */
+.amr{border-color:transparent;background:var(--surface)}
+.mrow{border-color:transparent;background:var(--surface)}
+.mrow button{font-size:13px}
+.fbli.on{background:var(--active)}
+
+/* ---- 움직임을 줄이면 꼬리·번쩍임도 정지 ---- */
+@media(prefers-reduced-motion:reduce){
+  .card,.tt,button{transition:none}
+}
+@media(prefers-contrast:more){
+  .box,.card,.sbox,.mrow,.amr{box-shadow:0 0 0 1px #7b8499 inset}
+}
+/* ---- 전체 알고리즘 / 변수 표: 조용한 한 줄 띠로 ----
+   원칙: 평소엔 얇은 띠 하나. 알약·화살표·테두리를 없애고, 색은 상태 두 가지(지금=노랑, 끝냄=초록)만 */
+.alg{padding:8px 14px 10px;border:0;border-radius:var(--r2);background:rgba(18,22,32,.94);box-shadow:0 0 0 1px var(--line) inset,0 10px 24px -16px #000;max-height:46vh;overflow:auto}
+.alh{gap:10px;margin-bottom:6px}
+.alh b{font-size:14px;font-weight:700;color:var(--ink)}
+.alh small{font-size:13px;color:var(--sub)}
+.alh .ghost,.alg .avt{border-color:transparent;background:transparent;color:var(--sub);padding:2px 8px;font-size:13px}
+@media(hover:hover){.alh .ghost:hover,.alg .avt:hover{background:var(--hover);color:var(--ink)}}
+/* 단계: 한 줄에 균등하게 나뉜 막대 */
+.alr{display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;scrollbar-width:none}
+.alr::-webkit-scrollbar{display:none}
+.alr .alw{display:none}
+.alr .als{flex:1 1 0;min-width:84px;justify-content:flex-start;gap:6px;padding:6px 8px 7px;border:0;border-radius:6px;background:transparent;box-shadow:0 -3px 0 var(--line2) inset;color:var(--sub);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;text-align:left}
+.alr .als i{display:inline;margin-right:5px;font-size:12px;color:var(--faint)}
+@media(hover:hover){.alr .als:hover{background:rgba(255,255,255,.04)}}
+.alr .als.done{background:transparent;box-shadow:0 -3px 0 #2f9d78 inset;color:var(--ok-ink)}
+.alr .als.cur{background:rgba(240,192,80,.08);box-shadow:0 -3px 0 var(--warn-ink) inset;color:var(--warn-ink);font-weight:700}
+/* 목표 모두 보기 */
+.alg .alls{margin:4px 0 0;padding-left:20px;max-height:none}
+.alg .alls li{margin:3px 0;font-size:14px;line-height:1.6}
+/* 변수 표: 가늘고 촘촘하게 */
+.alg .alv{margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+.alg .avt em{color:var(--warn-ink)}
+.alg .avw{margin-top:4px;max-height:8em;border:0;border-radius:var(--r1);background:var(--code)}
+.alg .avw table{background:transparent;font-size:13px}
+.alg .avw th{background:var(--code);color:var(--faint);font-size:12px;padding:3px 10px}
+.alg .avw td{padding:3px 10px;border-top:1px solid rgba(255,255,255,.05)}
+.alg .avw td code{background:transparent;padding:0;color:var(--info-ink)}
+.alg .avw tr.new td{background:rgba(240,192,80,.1);animation:none}
+.alg .avw tr.new td:first-child{box-shadow:3px 0 0 var(--warn-ink) inset}
+/* 단계가 많으면 두 줄로 (가로로 숨지 않게), 지금 단계는 이름 전체 */
+.alr{flex-wrap:wrap;overflow:visible}
+.alr .als{flex:1 1 120px}
+.alr .als.cur{flex-basis:auto}
+/* ===== /v296 ===== */
 </style></head><body>
 <header><button class="ghost" id="tg" onclick="$('#toc').classList.toggle('open')">☰ 목차</button><b id="hm" role="button" tabindex="0" title="처음 화면으로" style="cursor:pointer">🌠 혜성특급</b><span id="acc"></span><span id="tm" class="tmc"></span><div id="hn" role="button" tabindex="0" title="공지 모두 보기"></div><div id="who"></div></header>
-<div id="wrap"><aside id="toc"></aside><main id="app"></main><aside id="side"></aside></div><footer id="ft">배곧해솔중학교 | v295</footer><div id="sv"></div>
+<div id="wrap"><aside id="toc"></aside><main id="app"></main><aside id="side"></aside></div><footer id="ft">배곧해솔중학교 | v296</footer><div id="sv"></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbwLLifk0o9iQ4pEEg1Owk8kzLDZc9b5xhTDTpzSzuRBdgkgqelYvBR_RpcgNHpUBqoA/exec';
 const $=s=>document.querySelector(s),app=$('#app');
