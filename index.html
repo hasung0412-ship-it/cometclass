@@ -441,9 +441,20 @@ button.rt-resume:hover:not(:disabled){background:var(--accent-h)}
 .rt-acts{display:grid;gap:4px;padding:8px 0 8px 14px}.rt-acts[hidden]{display:none}
 .rt-act{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 14px;text-align:left;background:var(--surface)}
 .rt-act span{flex:1}.rt-act small{font-size:14px;color:var(--sub)}.rt-act.rt-fin small{color:var(--ok-ink)}
+/* v293: 응용해보기 전체 알고리즘 길잡이(algInit) — 지금 단계 = 노랑(지금 위치), 저장한 단계 = ✔ */
+.alg{position:sticky;top:calc(var(--head) + 8px);z-index:3;margin:0 0 16px;padding:10px 14px;background:var(--surface);border:1px solid var(--line2);border-radius:var(--r2);box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.alh{display:flex;align-items:center;gap:10px;margin-bottom:8px}.alh b{font-size:15px}.alh small{color:var(--sub);flex:1}.alh .ghost{padding:4px 10px;font-size:13px}
+.alr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 2px}
+.alr .als{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--sub);font-size:14px;cursor:pointer}
+.alr .als i{font-style:normal;font-size:12px;color:var(--faint)}.alr .alw{color:var(--faint);padding:0 2px}
+.alr .als.done{color:var(--ok-ink)}.alr .als.done i{color:var(--ok-ink)}
+.alr .als.cur{background:var(--warn-bg);border-color:var(--warn-ink);color:var(--warn-ink);font-weight:700}.alr .als.cur i{color:var(--warn-ink)}
+.alg .alnow{margin:8px 0 0;font-size:15px;color:var(--ink)}.alg .alnow b{color:var(--warn-ink);margin-right:6px}
+.alg .alls{margin:8px 0 0;padding-left:22px;max-height:40vh;overflow:auto}.alg .alls li{margin:4px 0;color:var(--sub)}.alg .alls li b{color:var(--ink);margin-right:6px}
+.alg .alls li.cur,.alg .alls li.cur b{color:var(--warn-ink);font-weight:700}.alg .alls li.done b::after{content:' ✔';color:var(--ok-ink)}
 </style></head><body>
 <header><button class="ghost" id="tg" onclick="$('#toc').classList.toggle('open')">☰ 목차</button><b id="hm" role="button" tabindex="0" title="처음 화면으로" style="cursor:pointer">🌠 혜성특급</b><span id="acc"></span><span id="tm" class="tmc"></span><div id="hn" role="button" tabindex="0" title="공지 모두 보기"></div><div id="who"></div></header>
-<div id="wrap"><aside id="toc"></aside><main id="app"></main><aside id="side"></aside></div><footer id="ft">배곧해솔중학교 | v292</footer><div id="sv"></div>
+<div id="wrap"><aside id="toc"></aside><main id="app"></main><aside id="side"></aside></div><footer id="ft">배곧해솔중학교 | v293</footer><div id="sv"></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbwLLifk0o9iQ4pEEg1Owk8kzLDZc9b5xhTDTpzSzuRBdgkgqelYvBR_RpcgNHpUBqoA/exec';
 const $=s=>document.querySelector(s),app=$('#app');
@@ -924,7 +935,7 @@ async function contentView(no,act){S.at={sub:S.sub,no,act};here('content',{sub:S
       ta.onkeydown=e=>{if(e.key==='Tab'){e.preventDefault();document.execCommand('insertText',false,'    ')}};ccInit(ta);
       const rb=bx.querySelector('.run');if(rb)rb.onclick=async()=>{out.style.display='block';out.textContent='실행 중...';try{putOut(out,await runPy(defWrap(ta),it.ins[0])||'(출력 없음)')}catch(e){out.textContent='파이썬을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'}};
       bx.querySelector('.sub').onclick=async()=>{const b=bx.querySelector('.sub');if(!ta.value.trim()){m.className='msg no';m.textContent='코드를 먼저 써보세요 !!';return}b.disabled=true;m.className='msg wait';m.textContent='저장 중...';
-        const x=await api('submit',{no,act,q:it.q,answer:ta.value,ok:true});b.disabled=false;if(x.error){m.className='msg no';m.textContent=x.error;return}rec(no,act,it.q,ta.value,true);m.className='msg ok';m.textContent='저장 완료! 수정해서 다시 저장하셔도 됩니다 ~'}});stpInit(box,no,q=>!!sv(q));cpyInit(box,r,no,q=>!!sv(q))}if(act!=='개념')tpApply(box,r.items);noteBind(box,act,r,no)}
+        const x=await api('submit',{no,act,q:it.q,answer:ta.value,ok:true});b.disabled=false;if(x.error){m.className='msg no';m.textContent=x.error;return}rec(no,act,it.q,ta.value,true);m.className='msg ok';m.textContent='저장 완료! 수정해서 다시 저장하셔도 됩니다 ~'}});stpInit(box,no,q=>!!sv(q));cpyInit(box,r,no,q=>!!sv(q))}if(act!=='개념')tpApply(box,r.items);if(act==='작성')algInit(box,r.items);noteBind(box,act,r,no)}
 
 /* v261: 내 주석 — 선생님 코드(```, ```run, ```코딩, ```trace, 해석 코드 칸) 아래에 학생이 자기가 이해한 대로 적어 두는 메모.
    서버 임시저장 탭에 활동 '주석', 문항 '활동|문항|그 문항의 몇 번째 코드'로 저장 (Code.gs v163). 나만 보이고, 다시 들어오면 그대로 보여요 */
@@ -963,6 +974,31 @@ function tpApply(box,items){const TL=tpList(items);if(TL.every(x=>x==null))retur
   items.forEach((x,k)=>{const el=E[k],tp=TL[k],mk=TPQ.test(String(x.text));if(tp==null){cur=null;inn=null;return}
     if(mk||cur==null){const d=document.createElement('details');d.className='box sec tps';d.innerHTML=`<summary><h3>${esc(tp)}</h3></summary><div></div>`;el.before(d);inn=d.querySelector('div');cur=tp}inn.appendChild(el)});
   secChk()}
+/* v293: 전체 알고리즘 길잡이 — 응용해보기에서 같은 대주제(없으면 차시 전체) 안에 [목표]가 있는 문항이 2개 이상이면 그 묶음 맨 위에 단계 줄을 붙여요.
+   단계 이름 = 문항 제목(비면 [목표] 다음 첫 줄), 지금 보고 있는(화면 위쪽에 걸친) 문항은 노랑 굵게, 저장한 문항은 ✔. 화면을 내려도 위에 따라다님.
+   새 문법 없음(기존 [목표] 줄을 그대로 씀). 학생 코드·기록은 건드리지 않아요 */
+const GOALQ=/\[\s*목표\s*\]\s*([^\n]*)/;
+function algInit(box,items){const P=items.filter(x=>!EXQ.test(x.text)&&!ASMQ.test(x.text));
+  [box,...box.querySelectorAll('.tps>div')].forEach(c=>{
+    const st=[...c.children].filter(e=>e.classList.contains('box')&&!e.dataset.asm).map(el=>{const it=P.find(x=>String(x.q)===el.dataset.q),m=it&&GOALQ.exec(String(it.text));if(!m)return null;
+      const g=m[1].replace(/\*\*/g,'').trim();return {el,g,n:String(it.title||'').trim()||(g.length>22?g.slice(0,22)+'…':g)}}).filter(Boolean);
+    if(st.length<2)return;
+    const w=document.createElement('div');w.className='alg';let cur=-1,open=false;c.insertBefore(w,c.firstChild);
+    const done=s=>!!s.el.querySelector('.msg.ok');
+    const draw=()=>{const k=cur+1;w.innerHTML=`<div class="alh"><b>🧭 전체 알고리즘</b><small>${k?`지금 ${k}단계 / 모두 ${st.length}단계`:`모두 ${st.length}단계`}</small><button type="button" class="ghost alt">${open?'목표 접기':'목표 모두 보기'}</button></div>`+
+      (open?`<ol class="alls">${st.map((s,j)=>`<li class="${j===cur?'cur':''}${done(s)?' done':''}" data-j="${j}"><b>${esc(s.n)}</b>${esc(s.g)}</li>`).join('')}</ol>`:
+      `<div class="alr">${st.map((s,j)=>`${j?'<span class="alw">→</span>':''}<button type="button" class="als${j===cur?' cur':''}${done(s)?' done':''}" data-j="${j}"><i>${done(s)?'✔':j+1}</i>${esc(s.n)}</button>`).join('')}</div>`+
+      (k?`<p class="alnow"><b>지금 할 일</b>${esc(st[cur].g)}</p>`:''))};
+    const go=j=>{const y=st[j].el.getBoundingClientRect().top+scrollY-w.offsetHeight-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head'))||56)-20;scrollTo({top:y,behavior:'smooth'})};
+    w.addEventListener('click',e=>{if(e.target.closest('.alt')){open=!open;draw();return}const b=e.target.closest('[data-j]');if(b)go(+b.dataset.j)});
+    const E=[...c.children].filter(e=>e!==w&&(e.classList.contains('box')||e.classList.contains('exb')));
+    const pick=()=>{if(!w.isConnected){removeEventListener('scroll',on);return}if(!w.offsetParent)return;const y=w.getBoundingClientRect().bottom+innerHeight*.25;let v=null;E.forEach(e=>{if(e.getBoundingClientRect().top<y)v=e}); // 길잡이 바로 아래(화면 위쪽)에 걸쳐 있는 상자 = 지금 보는 문항
+      const j=st.findIndex(s=>s.el===v);if(j!==cur){cur=j;draw()}};
+    let raf=0;const on=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;pick()})};addEventListener('scroll',on,{passive:true});
+    c.addEventListener('focusin',e=>{const j=st.findIndex(s=>s.el.contains(e.target));if(j>=0&&j!==cur){cur=j;draw()}});
+    const d=c.closest('details');if(d)d.addEventListener('toggle',on);
+    st.forEach(s=>{const m=s.el.querySelector('.msg');if(m)new MutationObserver(draw).observe(m,{attributes:true,attributeFilter:['class']})});
+    draw();pick()})}
 /* v286: 응용해보기 [설명] 문항의 시작코드 칸에 코드가 있으면 설명 아래에 ``` 코드처럼 보여 줌(읽기 전용, 줄 클릭 주석·[[글자|색]] 그대로). 시작코드가 ```run 등으로 시작하면 그 모양 그대로 */
 const exCode=c=>{c=String(c??'');return c.trim()?fmt(/^\s*```/.test(c)?c:'```\n'+c+'\n```'):''};
 const exBox=i=>`<div class="exb" data-q="${i.q}">${i.title?`<h4>${esc(i.title)}</h4>`:''}${fmt(String(i.text).replace(TPQ,'').replace(EXQ,'').replace(/^\s*\n/,''))}${exCode(i.start)}</div>`;
