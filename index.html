@@ -455,10 +455,16 @@ button.rt-resume:hover:not(:disabled){background:var(--accent-h)}
 .gbx .gck{list-style:none;margin:4px 0;padding:0}.gbx .gck li{position:relative;padding:4px 0 4px 26px;line-height:1.9}
 .gbx .gck li::before{content:'';position:absolute;left:2px;top:.75em;width:12px;height:12px;border:2px solid var(--warn-ink);border-radius:3px;opacity:.75}
 .alg .alls{margin:8px 0 0;padding-left:22px;max-height:40vh;overflow:auto}.alg .alls li{margin:4px 0;color:var(--sub)}.alg .alls li b{color:var(--ink);margin-right:6px}
+.alg[hidden]{display:none}.alg .alv{margin-top:8px}.alg .alv:first-child{margin-top:0}
+.alg .avt{padding:4px 10px;font-size:13px}.alg .avt em{font-style:normal;color:var(--warn-ink);font-weight:700}
+.alg .avw{margin-top:6px;max-height:9.5em;overflow:auto;border:1px solid var(--line);border-radius:var(--r1)}
+.alg .avw table{width:100%;border-collapse:collapse;font-size:14px}.alg .avw th{position:sticky;top:0;background:var(--raise);color:var(--sub);font-weight:400;text-align:left;padding:4px 10px}
+.alg .avw th,.alg .avw td{text-align:left;border:0;border-top:1px solid var(--line)}.alg .avw th{border-top:0}.alg .avw td{padding:4px 10px;vertical-align:top}.alg .avw td:first-child{white-space:nowrap}
+.alg .avw tr.new td{background:var(--warn-bg);animation:avn 1.6s ease-out}@keyframes avn{from{background:var(--warn-line)}to{background:var(--warn-bg)}}
 .alg .alls li.cur,.alg .alls li.cur b{color:var(--warn-ink);font-weight:700}.alg .alls li.done b::after{content:' ✔';color:var(--ok-ink)}
 </style></head><body>
 <header><button class="ghost" id="tg" onclick="$('#toc').classList.toggle('open')">☰ 목차</button><b id="hm" role="button" tabindex="0" title="처음 화면으로" style="cursor:pointer">🌠 혜성특급</b><span id="acc"></span><span id="tm" class="tmc"></span><div id="hn" role="button" tabindex="0" title="공지 모두 보기"></div><div id="who"></div></header>
-<div id="wrap"><aside id="toc"></aside><main id="app"></main><aside id="side"></aside></div><footer id="ft">배곧해솔중학교 | v294</footer><div id="sv"></div>
+<div id="wrap"><aside id="toc"></aside><main id="app"></main><aside id="side"></aside></div><footer id="ft">배곧해솔중학교 | v295</footer><div id="sv"></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbwLLifk0o9iQ4pEEg1Owk8kzLDZc9b5xhTDTpzSzuRBdgkgqelYvBR_RpcgNHpUBqoA/exec';
 const $=s=>document.querySelector(s),app=$('#app');
@@ -923,7 +929,7 @@ async function contentView(no,act){S.at={sub:S.sub,no,act};here('content',{sub:S
     if(x.error){m.className='msg no';m.textContent=x.error;return}rec(no,act,q,a,x.correct);
     if(x.free){m.className='msg ok';m.innerHTML='제출 완료! 수정해서 다시 보내셔도 됩니다 ~ '+fmt(x.explain||'');return}
     m.className='msg '+(x.correct?'ok':'no');m.innerHTML=(x.correct?'✅ 정답! ':'❌ 다시 생각해봅시다. ')+fmt(x.explain||'')})}
-  if(act==='작성'){const PN=exNum(r.items),NR=asmBlockQs(r.items);box.innerHTML=`<p style="color:var(--sub)">파이썬은 처음 실행할 때 준비하는 데 10~30초 걸려요. 정답을 맞히는 문제가 아니니까, 가만히 있지 말고 뭐라도 해봐요!</p>`+r.items.map((i,n)=>{if(EXQ.test(i.text))return exBox(i);if(ASMQ.test(i.text))return asmBox(i);n=PN[n];const s=sv(i.q),g=stpG(i.text),sk=g!=null?r.items.filter(x=>stpG(x.text)===g).indexOf(i)+1:0;return `<div class="box" data-q="${i.q}"${sk?` data-stp="${sk}" data-stg="${esc(g)}"`:''}><h3>문제 ${n+1}${i.title?' | '+esc(i.title):''}${sk?` <span class="stpb">${sk}단계</span>`:''}</h3>${sk>1?`<p class="stpn">⬇ ${sk-1}단계 코드가 이어져 내려와요. ${sk-1}단계를 고치면 여기서 내가 안 건드린 줄만 같이 바뀌어요.</p>`:''}${gcFmt((sk?String(i.text).replace(STPQ,''):String(i.text)).replace(TPQ,'').replace(ASMS,'').replace(CPYQ,''))}
+  if(act==='작성'){const PN=exNum(r.items),NR=asmBlockQs(r.items);box.innerHTML=`<p style="color:var(--sub)">파이썬은 처음 실행할 때 준비하는 데 10~30초 걸려요. 정답을 맞히는 문제가 아니니까, 가만히 있지 말고 뭐라도 해봐요!</p>`+r.items.map((i,n)=>{if(EXQ.test(i.text))return exBox(i);if(ASMQ.test(i.text))return asmBox(i);n=PN[n];const s=sv(i.q),g=stpG(i.text),sk=g!=null?r.items.filter(x=>stpG(x.text)===g).indexOf(i)+1:0;return `<div class="box" data-q="${i.q}"${sk?` data-stp="${sk}" data-stg="${esc(g)}"`:''}><h3>문제 ${n+1}${i.title?' | '+esc(i.title):''}${sk?` <span class="stpb">${sk}단계</span>`:''}</h3>${sk>1?`<p class="stpn">⬇ ${sk-1}단계 코드가 이어져 내려와요. ${sk-1}단계를 고치면 여기서 내가 안 건드린 줄만 같이 바뀌어요.</p>`:''}${gcFmt((sk?String(i.text).replace(STPQ,''):String(i.text)).replace(TPQ,'').replace(ASMS,'').replace(CPYQ,'').replace(MEMQ,''))}
   <div class="tr2${i.hasSample?'':' one'}"><div class="tp"><h4>내가 짠 코드</h4><div class="ccw"><textarea spellcheck="false">${esc(s?s.answer:i.start||'')}</textarea><div class="cca"><div class="ccl"></div></div></div><div class="row">${NR.has(i.q)?'':'<button class="ghost run">▶ 실행</button>'}<button class="main sub">저장</button>${String(i.hint||'').trim()?'<button class="ghost hb"></button>':''}</div><div class="hl"></div>${!i.hasSample&&S.user&&S.user.role==='관리자'?'<p style="color:var(--sub);font-size:12px;margin:6px 0">※ 관리자에게만 보이는 안내: 이 문제는 예시 코드가 비어 있어서 오른쪽 칸이 없어요. 응용해보기 시트의 <b>예시코드</b> 열 제목과 칸을 확인하세요.</p>':''}<pre class="out" style="display:none"></pre><div class="msg ${s&&s.ok?'ok':(s&&!s.submitted?'wait':'')}">${s&&s.ok?'저장해 둔 코드예요':(s&&!s.submitted?'이어서 쓰던 코드가 있어요 (아직 저장 전)':'')}</div></div>
   ${i.hasSample?`<div class="tp"><h4>내 예시 코드</h4><div class="sm"><p style="margin:0 0 8px;color:var(--sub)">내가 알려 주는 비밀번호를 입력하면 열려요.</p><div class="row"><input type="password" class="sp2" placeholder="비밀번호" autocomplete="off" style="max-width:200px"><button class="main sk">열기</button></div><div class="err se"></div></div></div>`:''}</div></div>`}).join('');
     box.querySelectorAll('.box').forEach(bx=>{const it=r.items.find(x=>String(x.q)===bx.dataset.q);if(bx.dataset.asm)return asmInit(bx,it,r.items,no,act,r);const ta=bx.querySelector('textarea:not(.cnote)'),out=bx.querySelector('.out'),m=bx.querySelector('.msg');
@@ -982,23 +988,30 @@ function tpApply(box,items){const TL=tpList(items);if(TL.every(x=>x==null))retur
    단계 이름 = 문항 제목(비면 [목표] 다음 첫 줄), 지금 보고 있는(화면 위쪽에 걸친) 문항은 노랑 굵게, 저장한 문항은 ✔. 화면을 내려도 위에 따라다님.
    새 문법 없음(기존 [목표] 줄을 그대로 씀). 학생 코드·기록은 건드리지 않아요 */
 const GOALQ=/\[\s*목표\s*\]\s*([^\n]*)/;
+/* v295: 문제 칸 한 줄 [기억:이름|뜻] 또는 [기억:이름|뜻|값] → 본문엔 안 보이고, 길잡이 '📦 변수 표'에 그 문항부터 쌓여 보임 */
+const MEMQ=/^[ \t]*\[\s*기억\s*:.*\][ \t]*(\n|$)/gm;
+function memOf(t){const o=[];String(t??'').replace(/\r/g,'').split('\n').forEach(l=>{const m=/^[ \t]*\[\s*기억\s*:(.*)\][ \t]*$/.exec(l);if(!m)return;const a=m[1].split('|');const n=a[0].trim();if(n)o.push({n,d:(a[1]||'').trim(),v:a.slice(2).join('|').trim()})});return o}
 function algInit(box,items){const P=items.filter(x=>!EXQ.test(x.text)&&!ASMQ.test(x.text));
   [box,...box.querySelectorAll('.tps>div')].forEach(c=>{
     const st=[...c.children].filter(e=>e.classList.contains('box')&&!e.dataset.asm).map(el=>{const it=P.find(x=>String(x.q)===el.dataset.q),m=it&&GOALQ.exec(String(it.text));if(!m)return null;
       const g=m[1].replace(/\*\*/g,'').trim();return {el,g,n:String(it.title||'').trim()||(g.length>22?g.slice(0,22)+'…':g)}}).filter(Boolean);
-    if(st.length<2)return;
-    const w=document.createElement('div');w.className='alg';let cur=-1,open=false;c.insertBefore(w,c.firstChild);
+    const E=[...c.children].filter(e=>e.classList.contains('box')||e.classList.contains('exb'));
+    const mem=[];E.forEach((el,i)=>{if(!el.classList.contains('box')||el.dataset.asm)return;const it=P.find(x=>String(x.q)===el.dataset.q);if(it)memOf(it.text).forEach(x=>mem.push({...x,i}))});
+    if(st.length<2&&!mem.length)return;
+    const w=document.createElement('div');w.className='alg';let cur=-1,ve=-1,open=false,vo=true;c.insertBefore(w,c.firstChild);
     const done=s=>!!s.el.querySelector('.msg.ok');
-    const draw=()=>{const k=cur+1;w.innerHTML=`<div class="alh"><b>🧭 전체 알고리즘</b><small>${k?`지금 ${k}단계 / 모두 ${st.length}단계`:`모두 ${st.length}단계`}</small><button type="button" class="ghost alt">${open?'목표 접기':'목표 모두 보기'}</button></div>`+
+    const vt=()=>{const L=new Map();mem.forEach(m=>{if(m.i<=ve){L.delete(m.n);L.set(m.n,m)}});const R=[...L.values()];if(!R.length)return '';
+      const nw=R.filter(m=>m.i===ve).length,hv=R.some(m=>m.v);
+      return `<div class="alv"><button type="button" class="ghost avt">📦 변수 표 ${R.length}개${nw?` <em>새로 ${nw}개</em>`:''} ${vo?'▴':'▾'}</button>`+(vo?`<div class="avw"><table><tr><th>이름</th><th>뜻</th>${hv?'<th>값</th>':''}</tr>${R.map(m=>`<tr${m.i===ve?' class="new"':''}><td><code>${esc(m.n)}</code></td><td>${esc(m.d)}</td>${hv?`<td>${m.v?`<code>${esc(m.v)}</code>`:''}</td>`:''}</tr>`).join('')}</table></div>`:'')+'</div>'};
+    const draw=()=>{if(st.length<2){w.innerHTML=vt();w.hidden=!w.innerHTML;return}const k=cur+1;w.hidden=false;w.innerHTML=`<div class="alh"><b>🧭 전체 알고리즘</b><small>${k?`지금 ${k}단계 / 모두 ${st.length}단계`:`모두 ${st.length}단계`}</small><button type="button" class="ghost alt">${open?'목표 접기':'목표 모두 보기'}</button></div>`+
       (open?`<ol class="alls">${st.map((s,j)=>`<li class="${j===cur?'cur':''}${done(s)?' done':''}" data-j="${j}"><b>${esc(s.n)}</b>${esc(s.g)}</li>`).join('')}</ol>`:
-      `<div class="alr">${st.map((s,j)=>`${j?'<span class="alw">→</span>':''}<button type="button" class="als${j===cur?' cur':''}${done(s)?' done':''}" data-j="${j}"><i>${done(s)?'✔':j+1}</i>${esc(s.n)}</button>`).join('')}</div>`)};
+      `<div class="alr">${st.map((s,j)=>`${j?'<span class="alw">→</span>':''}<button type="button" class="als${j===cur?' cur':''}${done(s)?' done':''}" data-j="${j}"><i>${done(s)?'✔':j+1}</i>${esc(s.n)}</button>`).join('')}</div>`)+vt()};
     const go=j=>{const y=st[j].el.getBoundingClientRect().top+scrollY-w.offsetHeight-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head'))||56)-20;scrollTo({top:y,behavior:'smooth'})};
-    w.addEventListener('click',e=>{if(e.target.closest('.alt')){open=!open;draw();return}const b=e.target.closest('[data-j]');if(b)go(+b.dataset.j)});
-    const E=[...c.children].filter(e=>e!==w&&(e.classList.contains('box')||e.classList.contains('exb')));
-    const pick=()=>{if(!w.isConnected){removeEventListener('scroll',on);return}if(!w.offsetParent)return;const y=w.getBoundingClientRect().bottom+innerHeight*.25;let v=null;E.forEach(e=>{if(e.getBoundingClientRect().top<y)v=e}); // 길잡이 바로 아래(화면 위쪽)에 걸쳐 있는 상자 = 지금 보는 문항
-      const j=st.findIndex(s=>s.el===v);if(j!==cur){cur=j;draw()}};
+    w.addEventListener('click',e=>{if(e.target.closest('.avt')){vo=!vo;draw();return}if(e.target.closest('.alt')){open=!open;draw();return}const b=e.target.closest('[data-j]');if(b)go(+b.dataset.j)});
+    const pick=()=>{if(!w.isConnected){removeEventListener('scroll',on);return}if(!c.getClientRects().length)return;const y=w.getBoundingClientRect().bottom+innerHeight*.25;let v=null;E.forEach(e=>{if(e.getBoundingClientRect().top<y)v=e}); // 길잡이 바로 아래(화면 위쪽)에 걸쳐 있는 상자 = 지금 보는 문항
+      const j=st.findIndex(s=>s.el===v),vi=E.indexOf(v);if(j!==cur||vi!==ve){cur=j;ve=vi;draw()}};
     let raf=0;const on=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;pick()})};addEventListener('scroll',on,{passive:true});
-    c.addEventListener('focusin',e=>{const j=st.findIndex(s=>s.el.contains(e.target));if(j>=0&&j!==cur){cur=j;draw()}});
+    c.addEventListener('focusin',e=>{const j=st.findIndex(s=>s.el.contains(e.target)),vi=E.findIndex(x=>x.contains(e.target));if((j>=0&&j!==cur)||(vi>=0&&vi!==ve)){if(j>=0)cur=j;if(vi>=0)ve=vi;draw()}});
     const d=c.closest('details');if(d)d.addEventListener('toggle',on);
     st.forEach(s=>{const m=s.el.querySelector('.msg');if(m)new MutationObserver(draw).observe(m,{attributes:true,attributeFilter:['class']})});
     draw();pick()})}
