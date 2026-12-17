@@ -637,7 +637,7 @@ button.rt-resume{background:linear-gradient(100deg,#1f6c52,#2a8a67);box-shadow:0
 /* ===== /v296 ===== */
 </style></head><body>
 <header><button class="ghost" id="tg" onclick="$('#toc').classList.toggle('open')">☰ 목차</button><b id="hm" role="button" tabindex="0" title="처음 화면으로" style="cursor:pointer">🌠 혜성특급</b><span id="acc"></span><span id="tm" class="tmc"></span><div id="hn" role="button" tabindex="0" title="공지 모두 보기"></div><div id="who"></div></header>
-<div id="wrap"><aside id="toc"></aside><main id="app"></main><aside id="side"></aside></div><footer id="ft">배곧해솔중학교 | v296</footer><div id="sv"></div>
+<div id="wrap"><aside id="toc"></aside><main id="app"></main><aside id="side"></aside></div><footer id="ft">배곧해솔중학교 | v297</footer><div id="sv"></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbwLLifk0o9iQ4pEEg1Owk8kzLDZc9b5xhTDTpzSzuRBdgkgqelYvBR_RpcgNHpUBqoA/exec';
 const $=s=>document.querySelector(s),app=$('#app');
@@ -649,8 +649,8 @@ function keepSet(tok,u){try{const m=keepMin(u);if(m)localStorage.setItem('keep',
 function keepTok(tok){try{const o=keepGet();if(o){o.t=tok;localStorage.setItem('keep',JSON.stringify(o))}}catch(e){}} // 비밀번호를 바꿔 새 token을 받아도 끝나는 시각은 그대로
 const S={token:sessionStorage.getItem('t')||(keepGet()||{}).t||'',user:null,menu:null,preview:false,sel:{},sub:'',asub:'',at:null,tocOpen:{},ayear:''};let mem={};
 // 받아 둔 내용이 있으면 1분이 지났어도 바로 보여 주고, 새 내용은 뒤에서 조용히 받아 둠 (화면 넘길 때마다 서버를 3~4초씩 기다리지 않게). force면 지금 새로 받아 옴
-const memT={},memR={},memP={};async function get(k,fn,force){if(!force&&mem[k]){if(Date.now()-(memT[k]||0)>=60000&&!memR[k]){const tk=S.token;memR[k]=Promise.resolve().then(fn).then(r=>{if(r&&!r.error&&S.token===tk){mem[k]=r;memT[k]=Date.now();if(k==='toc')renderToc();if(k==='info')hdrNotice()}}).catch(()=>{}).finally(()=>{delete memR[k]})}return mem[k]}
-  const r=await(force?fn():(memP[k]=memP[k]||Promise.resolve().then(fn).finally(()=>{delete memP[k]})));if(!r.error){mem[k]=r;memT[k]=Date.now()}return r} // 같은 내용을 받는 중이면 한 번만 물어봄
+const memT={},memR={},memP={};async function get(k,fn,force){const tk0=S.token;if(!force&&mem[k]){if(Date.now()-(memT[k]||0)>=60000&&!memR[k]){const tk=S.token;memR[k]=Promise.resolve().then(fn).then(r=>{if(r&&!r.error&&S.token===tk){mem[k]=r;memT[k]=Date.now();if(k==='toc')renderToc();if(k==='info')hdrNotice()}}).catch(()=>{}).finally(()=>{delete memR[k]})}return mem[k]}
+  const r=await(force?fn():(memP[k]=memP[k]||Promise.resolve().then(fn).finally(()=>{delete memP[k]})));if(S.token!==tk0)return{error:'다시 로그인해 주세요.'};if(!r.error){mem[k]=r;memT[k]=Date.now()}return r} // 같은 내용을 받는 중이면 한 번만 물어봄. v297: 기다리는 사이 로그인한 사람이 바뀌었으면 버림
 /* ---- 임시저장(입력 중인 답 자동 저장) ---- */
 const DR={};let dtm=null,dretry=null;
 const dkey=(s,n,a,q)=>`hd|${S.user?S.user.id:''}|${s}|${n}|${a}|${q}`;
@@ -663,14 +663,15 @@ function collect(bx){if(bx.dataset.etc)return [...bx.querySelectorAll('.ib')].ma
 function onEdit(e){const a=S.at;if(S.preview||!a||!a.act||e.target.closest('.trace,.runb,.qz,.sp2,.asm,.cnw'))return;let q,text;
   if(a.act==='개념'){const el=e.target.closest('.ib');if(!el)return;q=+el.dataset.i;text=el.type==='checkbox'?(el.checked?'1':'0'):el.value}
   else{const bx=e.target.closest('.box[data-q]');if(!bx||(e.target.closest('.ib')&&!bx.dataset.etc))return;q=+bx.dataset.q;text=collect(bx)}
-  const k=dkey(a.sub,a.no,a.act,q);DR[k]={sub:a.sub,no:a.no,act:a.act,q,text,t:Date.now()};
+  const k=dkey(a.sub,a.no,a.act,q);DR[k]={o:S.user.id,sub:a.sub,no:a.no,act:a.act,q,text,t:Date.now()};
   try{localStorage.setItem(k,JSON.stringify({t:Date.now(),text}))}catch(_){}
   setSv('입력 중...','');clearTimeout(dtm);dtm=setTimeout(flushDrafts,3000)}
-async function flushDrafts(){clearTimeout(dretry);const keys=Object.keys(DR);if(!keys.length)return;setSv('저장 중...','');let bad=false;
-  for(const k of keys){const d=DR[k];if(!d)continue;const r=await api('draft',{sub:d.sub,no:d.no,act:d.act,q:d.q,text:d.text});if(r.error){if(/저장할 수 없/.test(r.error)){delete DR[k];continue}bad=r.busy&&bad!==true?'busy':true;continue}if(DR[k]&&DR[k].t===d.t)delete DR[k]}
+const drMine=d=>!!d&&!!S.user&&d.o===S.user.id; // v297: 대기열에는 쓴 사람(o)을 적어 두고, 그 사람이 로그인해 있을 때만 보냄
+async function flushDrafts(){clearTimeout(dretry);const keys=Object.keys(DR).filter(k=>drMine(DR[k]));if(!keys.length)return;setSv('저장 중...','');let bad=false;
+  for(const k of keys){const d=DR[k];if(!drMine(d))continue;const r=await api('draft',{sub:d.sub,no:d.no,act:d.act,q:d.q,text:d.text});if(r.error){if(/저장할 수 없/.test(r.error)){delete DR[k];continue}bad=r.busy&&bad!==true?'busy':true;continue}if(DR[k]&&DR[k].t===d.t)delete DR[k]}
   if(bad==='busy'){setSv('잠시 뒤 다시 저장할게요 (내용은 이 기기에 보관 중)','');dretry=setTimeout(flushDrafts,6000+Math.random()*6000)}
   else if(bad){setSv('⚠ 저장 실패! 연결되면 다시 시도합니다.','bad');dretry=setTimeout(flushDrafts,8000)}else setSv('저장됐어요','ok')}
-function beaconDrafts(){Object.values(DR).forEach(d=>{try{navigator.sendBeacon(API,new Blob([JSON.stringify({action:'draft',token:S.token,...d})],{type:'text/plain'}))}catch(e){}})}
+function beaconDrafts(){Object.values(DR).filter(drMine).forEach(d=>{try{navigator.sendBeacon(API,new Blob([JSON.stringify({action:'draft',token:S.token,...d})],{type:'text/plain'}))}catch(e){}})}
 addEventListener('pagehide',beaconDrafts);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')beaconDrafts()});
 app.addEventListener('input',onEdit);app.addEventListener('change',onEdit);
 function rec(no,act,q,answer,ok){clearDraft(no,act,q);if(isAft()&&!S.preview){try{const k=hkey(S.sub,no,act,q),o=JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify({answer,ok:!!(ok||(o&&o.ok)),t:Date.now()}))}catch(e){}}if(S.preview||!mem.toc)return;const L=mem['L|'+S.sub+'|'+no+'|'+act],s=L&&L.saved,was=s&&s[q]&&s[q].ok;if(s)s[q]={answer,ok:ok||was,t:Date.now()};
@@ -835,13 +836,13 @@ async function go(sub,no,act){const nv=++NAV,T=mem.toc||await get('toc',()=>api(
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ico=x=>/^https?:\/\//i.test(String(x))||/\.(png|jpe?g|gif|svg|webp)$/i.test(String(x))?`<img class="ico" loading="lazy" decoding="async" src="${esc(x)}" alt="">`:esc(x);
 const AN={개념:['📘','개념 배우기'],해석:['🔍','코드 해석하기'],작성:['✍️','코드 작성하기']};
-async function api(action,d={},tries=0){
-  const retry=async()=>{await new Promise(r=>setTimeout(r,900*(tries+1)));return api(action,d,tries+1)};
+async function api(action,d={},tries=0,tk=S.token){ // v297: tk = 처음 보낼 때의 로그인 표 (다시 보낼 때 다른 사람 것으로 바뀌지 않게)
+  const retry=async()=>{await new Promise(r=>setTimeout(r,900*(tries+1)));return api(action,d,tries+1,tk)};
   let why='';
   const ac=new AbortController(),to=setTimeout(()=>ac.abort(),35000); // 응답이 35초 넘게 없으면 끊고 다시 시도 (버튼이 '저장 중...'에 멈추지 않게)
-  try{const res=await fetch(API,{method:'POST',body:JSON.stringify({action,token:S.token,sub:S.sub,...d}),signal:ac.signal});let r;const tx=await res.text();
+  try{const res=await fetch(API,{method:'POST',body:JSON.stringify({action,token:tk,sub:S.sub,...d}),signal:ac.signal});let r;const tx=await res.text();
     try{r=JSON.parse(tx)}catch(e){const tt=(/<title>([^<]{0,60})/i.exec(tx)||[])[1];why='서버가 오류 페이지를 돌려줬어요 (HTTP '+res.status+(tt?', '+tt.trim():'')+')';throw new Error('x')}
-    if(r.error==='auth'){logout();return{error:'다시 로그인해 주세요.'}}
+    if(r.error==='auth'){if(tk===S.token)logout();return{error:'다시 로그인해 주세요.'}}
     if(r.error==='알 수 없는 요청이에요.')return{error:'⚠ 서버(Apps Script)가 예전 버전이에요. 선생님께 알려 주세요. (Code.gs를 새 버전으로 다시 배포해야 해요)'};
     if(r.error&&String(r.error).startsWith('서버 오류')&&tries<2)return retry();return r}
   catch(e){if(!why&&e&&e.name==='AbortError')why='서버 응답이 너무 늦어요 (학생이 한꺼번에 몰렸을 수 있어요)';if(!why)why=/Failed to fetch|NetworkError|Load failed/i.test(String(e&&e.message))?'인터넷이 끊겼거나, 이 컴퓨터(학교 네트워크)에서 서버 주소가 막혀 있어요':String(e&&e.message||e).slice(0,80);
@@ -987,7 +988,7 @@ function goHome(){const u=S.user;if(!u||u.must)return;if(u.role!=='관리자'&&i
   if(u.role==='관리자'&&!S.preview){showToc(false);adminView();return}showToc(true);loadToc();langView()}
 $('#hm').onclick=goHome;$('#hm').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goHome()}});
 function togglePrev(){S.preview=!S.preview;setWho();S.preview?(showToc(true),loadToc(),langView()):(showToc(false),adminView())}
-function logout(){mgClose();tmStop();mem={};S.preview=false;S.sel={};S.sub='';S.asub='';S.ayear='';sessionStorage.removeItem('t');sessionStorage.removeItem('pos');try{localStorage.removeItem('keep')}catch(e){}S.token='';S.user=null;setWho();hdrNotice();loginView()}
+function logout(){NAV++;mgClose();tmStop();mem={};Object.keys(memP).forEach(k=>delete memP[k]);clearTimeout(dtm);clearTimeout(dretry);$('#sv').style.display='none';S.preview=false;S.sel={};S.sub='';S.asub='';S.ayear='';sessionStorage.removeItem('t');sessionStorage.removeItem('pos');try{localStorage.removeItem('keep')}catch(e){}S.token='';S.user=null;setWho();hdrNotice();loginView()}
 
 /* 로그인 */
 let cnxT=null;
@@ -1122,7 +1123,7 @@ async function contentView(no,act){S.at={sub:S.sub,no,act};here('content',{sub:S
 
 /* v261: 내 주석 — 선생님 코드(```, ```run, ```코딩, ```trace, 해석 코드 칸) 아래에 학생이 자기가 이해한 대로 적어 두는 메모.
    서버 임시저장 탭에 활동 '주석', 문항 '활동|문항|그 문항의 몇 번째 코드'로 저장 (Code.gs v163). 나만 보이고, 다시 들어오면 그대로 보여요 */
-function noteSave(N,no,k,v){N[k]=v;if(S.preview)return;DR['cn|'+S.sub+'|'+no+'|'+k]={sub:S.sub,no,act:'주석',q:k,text:v,t:Date.now()};setSv('입력 중...','');clearTimeout(dtm);dtm=setTimeout(flushDrafts,3000)}
+function noteSave(N,no,k,v){N[k]=v;if(S.preview||!S.user)return;DR['cn|'+S.user.id+'|'+S.sub+'|'+no+'|'+k]={o:S.user.id,sub:S.sub,no,act:'주석',q:k,text:v,t:Date.now()};setSv('입력 중...','');clearTimeout(dtm);dtm=setTimeout(flushDrafts,3000)}
 function lineNotes(pre,k,N,no){let L={};try{L=JSON.parse(N[k]||'{}')||{}}catch(e){}
       pre.innerHTML=pre.innerHTML.split('\n').map((h,i)=>`<span class="cln" data-l="${i}">${h}</span>`).join('\n'); // 주석은 data-n + CSS로만 그려서 실행·복사되는 코드에는 안 섞여요
       const paint=()=>pre.querySelectorAll('.cln').forEach(s=>{const v=L[s.dataset.l];if(v)s.dataset.n=v;else delete s.dataset.n});paint();
@@ -1131,7 +1132,7 @@ function lineNotes(pre,k,N,no){let L={};try{L=JSON.parse(N[k]||'{}')||{}}catch(e
         const end=ok=>{if(done)return;done=1;if(ok){const v=inp.value.trim();if(v!==(L[i]||'')){if(v)L[i]=v;else delete L[i];noteSave(N,no,k,Object.keys(L).length?JSON.stringify(L):'')}}inp.remove();paint()};
         inp.onkeydown=e2=>{if(e2.isComposing)return;if(e2.key==='Enter'){e2.preventDefault();end(1)}else if(e2.key==='Escape')end(0)};inp.onblur=()=>end(1);inp.onclick=e2=>e2.stopPropagation()});}
 function noteBind(box,act,r,no){const N=r.notes=r.notes||{},cnt={};
-  const save=(k,v)=>{N[k]=v;if(S.preview)return;DR['cn|'+S.sub+'|'+no+'|'+k]={sub:S.sub,no,act:'주석',q:k,text:v,t:Date.now()};setSv('입력 중...','');clearTimeout(dtm);dtm=setTimeout(flushDrafts,3000)};
+  const save=(k,v)=>{N[k]=v;if(S.preview||!S.user)return;DR['cn|'+S.user.id+'|'+S.sub+'|'+no+'|'+k]={o:S.user.id,sub:S.sub,no,act:'주석',q:k,text:v,t:Date.now()};setSv('입력 중...','');clearTimeout(dtm);dtm=setTimeout(flushDrafts,3000)};
   box.querySelectorAll('.tcb').forEach(el=>{if(el.parentElement.closest('.tcb'))return;const it=el.closest('[data-q],[data-s]'),ik=it?(it.dataset.q!=null?it.dataset.q:'s'+it.dataset.s):'x',k=`${act}|${ik}|${cnt[ik]=(cnt[ik]||0)+1}`;
     const w=document.createElement('div');w.className='cnw';el.after(w);const mk=el.querySelector('.cmk')||el.classList.contains('trace')&&CMK.test(el.dataset.src||'');CMK.lastIndex=0; // 선생님 색칠이 있는 코드만 '표시 끄기' 버튼
     const pre=el.tagName==='PRE'?el:el.classList.contains('runb')&&!el.classList.contains('cdb')?el.querySelector('pre'):null; // 줄마다 주석: ``` · ```run · 해석 코드. trace·코딩 칸은 코드 아래 메모 한 칸
