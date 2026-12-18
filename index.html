@@ -637,7 +637,7 @@ button.rt-resume{background:linear-gradient(100deg,#1f6c52,#2a8a67);box-shadow:0
 /* ===== /v296 ===== */
 </style></head><body>
 <header><button class="ghost" id="tg" onclick="$('#toc').classList.toggle('open')">☰ 목차</button><b id="hm" role="button" tabindex="0" title="처음 화면으로" style="cursor:pointer">🌠 혜성특급</b><span id="acc"></span><span id="tm" class="tmc"></span><div id="hn" role="button" tabindex="0" title="공지 모두 보기"></div><div id="who"></div></header>
-<div id="wrap"><aside id="toc"></aside><main id="app"></main><aside id="side"></aside></div><footer id="ft">배곧해솔중학교 | v298</footer><div id="sv"></div>
+<div id="wrap"><aside id="toc"></aside><main id="app"></main><aside id="side"></aside></div><footer id="ft">배곧해솔중학교 | v299</footer><div id="sv"></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbwLLifk0o9iQ4pEEg1Owk8kzLDZc9b5xhTDTpzSzuRBdgkgqelYvBR_RpcgNHpUBqoA/exec';
 const $=s=>document.querySelector(s),app=$('#app');
@@ -940,7 +940,8 @@ function ib(s){return s.replace(/\[\s*입력\s*(?:[:：]([^\]|]*))?(?:\|([^\]]*)
     if(!ml&&h&&a.split('/').some(x=>norm(x)===norm(h)))t=t.replace(' placeholder="'+h+'"',' spellcheck="false"').replace('<input',`<span class="gw"${wd?' style="display:block"':''}><span class="gg" aria-hidden="true">${h}</span><input`).replace('><span class="im">','></span><span class="im">');return ce?`<div class="ctr">${t}</div>`:(wd||ml?`<div>${t}</div>`:t)})
   .replace(/\[\s*선택\s*[:：]([^\]|]*)(?:\|([^\]]*))?\]/g,(m,o,a)=>{const L=o.split('/').map(nt).filter(Boolean);return `${L.length<=4?`<span class="ch">${L.map((x,k)=>`<button type="button" class="chb" data-k="${k+1}">${x}</button>`).join('')}</span>`:''}<select class="ib is" data-a="${nt(a)}"${L.length<=4?' hidden':''}><option value="">선택</option>${L.map(x=>`<option>${x}</option>`).join('')}</select><span class="im"></span>`})
   .replace(/\[\s*체크\s*(?:[:：]([^\]|]*))?(?:\|([^\]]*))?\]/g,(m,h,a)=>`<label class="ck"><input type="checkbox" class="ib" data-a="${nt(a).toUpperCase()}"><span>${(h||'').trim()}</span><span class="im"></span></label>`)}
-function ibCheck(el){const pc=el.previousElementSibling;if(pc&&pc.classList.contains('ch'))pc.querySelectorAll('.chb').forEach(b=>b.classList.toggle('on',+b.dataset.k===el.selectedIndex));const lb=el.closest('label'),m=lb?lb.querySelector('.im'):(el.nextElementSibling||el.parentElement.nextElementSibling);if(!m||!m.classList.contains('im'))return;const a=el.dataset.a;
+function ibCheck(el){const pc=el.previousElementSibling;if(pc&&pc.classList.contains('ch'))pc.querySelectorAll('.chb').forEach(b=>b.classList.toggle('on',+b.dataset.k===el.selectedIndex));const lb=el.closest('label'),m=lb?lb.querySelector('.im'):(el.nextElementSibling||el.parentElement.nextElementSibling);if(!m||!m.classList.contains('im'))return;const gx=el.closest('.box[data-g]');if(gx&&!gx.dataset.lk){m.textContent='';m.className='im';return} /* v299: 채점 전에는 맞았는지 안 보임 */
+  const a=el.dataset.a;
   if(el.type==='checkbox'){if(!a){m.textContent='';return}const ok=el.checked===(a==='O');m.textContent=ok?' ✅':' ❌';m.className='im '+(ok?'g':'r');return}
   const v=el.value;if(!a||!String(v).trim()){m.textContent='';return}
   const ok=a.split('/').some(x=>norm(x)===norm(v));m.textContent=ok?' ✅':' ❌';m.className='im '+(ok?'g':'r')}
@@ -1094,21 +1095,29 @@ async function contentView(no,act){S.at={sub:S.sub,no,act};here('content',{sub:S
     const rq=i.req?' <span class="reqb">필수</span>':'';let bd=`<h3>문제 ${n+1}${i.title?' | '+esc(i.title):''}${rq}</h3>${fmt(String(i.text).replace(TPQ,''))}`+cd(i,v);const AK=/\[\s*답칸\s*\]/;bd=AK.test(bd)?bd.replace(AK,()=>inp).replace(/\[\s*답칸\s*\]/g,''):bd+inp;
     if(!f){const lk=s&&s.submitted;return `<div class="box" data-q="${i.q}" data-g="1"${lk?' data-lk="1"':''}${i.req?' data-req="1"':''}>${bd}<div class="msg ${lk?(s.ok?'ok':'no'):(s?'wait':'')}">${lk?(s.ok?'✅ 정답!':'❌ 틀렸어요.')+' (채점이 끝나서 답은 고칠 수 없어요)':(s?'이어서 쓰던 내용이 있어요 (아직 채점 전)':'')}</div></div>`}
     return `<div class="box" data-q="${i.q}"${i.type==='기타'?' data-etc="1"':''}${i.req?' data-req="1"':''}>${bd}<div class="row"><button class="main chk">제출하기</button></div><div class="msg ${s&&s.submitted?'ok':(s?'wait':'')}">${s&&s.submitted?'이미 제출이 끝났어요! 수정해서 다시 보내셔도 됩니다 ~':(s?'이어서 쓰던 내용이 있어요 (아직 제출 전)':'')}</div></div>`}).join('');
-  /* v298: 정답 문항은 문제마다 바로 맞히지 않고, 모두 쓴 뒤 맨 아래 '모두 채점하기'로 한 번에 채점. 한 번 채점한 답은 고칠 수 없음(코드 줄 주석은 계속 달 수 있음) */
-  const gLock=bx=>{bx.dataset.lk='1';bx.querySelectorAll('.ans,input[type=radio]').forEach(x=>x.disabled=true)};
-  box.querySelectorAll('.box[data-lk]').forEach(gLock);
-  if(box.querySelector('.box[data-g]')){const gw=document.createElement('div');gw.className='box gall';gw.innerHTML=`<p style="margin:0 0 8px">정답이 있는 문제는 <b>모두 풀고 나서</b> 한 번에 채점해요. 채점한 뒤에는 답을 고칠 수 없어요.</p><div class="row"><button class="main" id="gall">모두 채점하기</button></div><div class="msg"></div>`;box.appendChild(gw);
-    const gb=gw.querySelector('#gall'),gm=gw.querySelector('.msg'),gv=bx=>bx.querySelector('input[type=radio]:checked')?.value??bx.querySelector('.ans')?.value??'',qn=bx=>bx.querySelector('h3').textContent.split('|')[0].replace('필수','').trim();
-    const gUpd=()=>{const left=box.querySelectorAll('.box[data-g]:not([data-lk])').length;gb.style.display=left?'':'none';if(!left){gm.className='msg ok';gm.textContent='채점이 모두 끝났어요! 코드에 내 해석(줄 주석)은 계속 달 수 있어요.'}};gUpd();let arm=0,armT=null;
-    gb.onclick=async()=>{const L=[...box.querySelectorAll('.box[data-g]:not([data-lk])')],E=L.filter(bx=>!String(gv(bx)).trim());
-      if(E.length){clearTimeout(armT);arm=0;gb.textContent='모두 채점하기';E.forEach(bx=>{const m=bx.querySelector('.msg');m.className='msg no';m.textContent='아직 답을 안 썼어요.'});gm.className='msg no';gm.textContent='아직 답을 안 쓴 문제가 있어요: '+E.map(qn).join(', ');E[0].scrollIntoView({behavior:'smooth',block:'center'});return}
-      if(!arm){arm=1;gb.textContent='정말 채점할까요? 한 번 더 누르면 채점해요';gm.className='msg wait';gm.textContent='채점하면 답을 고칠 수 없어요.';armT=setTimeout(()=>{arm=0;gb.textContent='모두 채점하기';gm.className='msg';gm.textContent=''},5000);return}
-      clearTimeout(armT);arm=0;gb.disabled=true;gb.textContent='채점 중...';let bad=0,okN=0;
-      for(const bx of L){const q=+bx.dataset.q,m=bx.querySelector('.msg'),a=gv(bx);m.className='msg wait';m.textContent='채점 중...';const x=await api('submit',{no,act,q,answer:a});
-        if(x.error){bad++;m.className='msg no';m.textContent=x.error;continue}rec(no,act,q,a,x.correct);gLock(bx);if(x.correct)okN++;m.className='msg '+(x.correct?'ok':'no');m.innerHTML=(x.correct?'✅ 정답! ':'❌ 틀렸어요. ')+fmt(x.explain||'')}
-      gb.disabled=false;gb.textContent='모두 채점하기';gUpd();if(bad){gm.className='msg no';gm.textContent=`${L.length-bad}문제 채점, ${bad}문제는 저장하지 못했어요. 다시 눌러 주세요.`}else{gm.className='msg ok';gm.textContent=`채점 끝! ${L.length}문제 중 ${okN}문제 맞혔어요. 코드에 내 해석(줄 주석)은 계속 달 수 있어요.`}}}
   box.querySelectorAll('.box[data-etc]').forEach(bx=>{const s=sv(+bx.dataset.q),mp={};if(s)String(s.answer).split('\n').forEach(l=>{const m=/^(\d+):\s?(.*)$/.exec(l);if(m)mp[m[1]]=m[2]});
     bx.querySelectorAll('.ib').forEach((el,k)=>{const v=mp[k+1];if(v!=null){if(el.type==='checkbox')el.checked=v==='1';else el.value=v;ibCheck(el)}});etcSync(bx);bx.addEventListener('change',()=>etcSync(bx))});
+  /* v299: 시험처럼 — 정답이 있는 문제(단답·객관식, 그리고 [입력:…|정답]·[선택:…|정답] 칸이 있는 기타 문제)는 문제마다 바로 채점하지 않고,
+     모두 쓴 뒤 맨 아래 '모두 제출하고 채점하기'를 눌러야 한 번에 채점. 채점한 답은 고칠 수 없음(코드 줄 주석은 계속 달 수 있음) */
+  box.querySelectorAll('.box[data-etc]').forEach(bx=>{if(![...bx.querySelectorAll('.ib')].some(x=>x.dataset.a))return;const s=sv(+bx.dataset.q);bx.dataset.g='1';const rw=bx.querySelector('.row');if(rw)rw.remove();const m=bx.querySelector('.msg');
+    if(s&&s.submitted)bx.dataset.lk='1';else{bx.querySelectorAll('.ib').forEach(ibCheck);m.className='msg '+(s?'wait':'');m.textContent=s?'이어서 쓰던 내용이 있어요 (아직 채점 전)':''}});
+  const gEtc=bx=>!!bx.dataset.etc,gIm=bx=>[bx.querySelectorAll('.im.g').length,bx.querySelectorAll('.im.r').length];
+  const gLock=bx=>{bx.dataset.lk='1';bx.querySelectorAll('.ans,input[type=radio],.ib').forEach(x=>x.disabled=true);bx.querySelectorAll('.ib').forEach(ibCheck)};
+  const gMsg=(bx,ok,ex)=>{const m=bx.querySelector('.msg');if(gEtc(bx)){const[g,r]=gIm(bx);ok=!r;m.className='msg '+(ok?'ok':'no');m.textContent=(ok?'✅ 모두 맞았어요!':`❌ ${g+r}칸 중 ${g}칸 맞았어요.`)+(ex==null?' (채점이 끝나서 답은 고칠 수 없어요)':'');return ok}
+    m.className='msg '+(ok?'ok':'no');m.innerHTML=(ok?'✅ 정답! ':'❌ 틀렸어요. ')+(ex==null?'(채점이 끝나서 답은 고칠 수 없어요)':fmt(ex||''));return ok};
+  box.querySelectorAll('.box[data-lk]').forEach(bx=>{gLock(bx);if(gEtc(bx))gMsg(bx)});
+  if(box.querySelector('.box[data-g]')){const tp=document.createElement('p');tp.className='gtop';tp.style.color='var(--sub)';tp.innerHTML='📝 정답이 있는 문제는 시험처럼 <b>모두 풀고 나서</b> 맨 아래 <b>\'모두 제출하고 채점하기\'</b>를 눌러야 채점돼요. 한 번 내면 답은 고칠 수 없어요.';box.prepend(tp);
+    const gw=document.createElement('div');gw.className='box gall';gw.innerHTML=`<p style="margin:0 0 8px">다 풀었으면 한 번에 제출해요. 제출하면 채점되고, 그 뒤에는 답을 고칠 수 없어요. (코드 줄에 내 해석 달기는 계속 돼요)</p><div class="row"><button class="main" id="gall">모두 제출하고 채점하기</button></div><div class="msg"></div>`;box.appendChild(gw);
+    const gb=gw.querySelector('#gall'),gm=gw.querySelector('.msg'),B0='모두 제출하고 채점하기',gv=bx=>gEtc(bx)?collect(bx):bx.querySelector('input[type=radio]:checked')?.value??bx.querySelector('.ans')?.value??'',qn=bx=>bx.querySelector('h3').textContent.split('|')[0].replace('필수','').trim();
+    const gEmpty=bx=>gEtc(bx)?[...bx.querySelectorAll('.ib')].some(x=>x.type!=='checkbox'&&!x.disabled&&!String(x.value).trim()):!String(gv(bx)).trim();
+    const gUpd=()=>{const left=box.querySelectorAll('.box[data-g]:not([data-lk])').length;gb.style.display=left?'':'none';if(!left){gm.className='msg ok';gm.textContent='제출과 채점이 모두 끝났어요! 코드에 내 해석(줄 주석)은 계속 달 수 있어요.'}};gUpd();let arm=0,armT=null;
+    gb.onclick=async()=>{const L=[...box.querySelectorAll('.box[data-g]:not([data-lk])')],E=L.filter(gEmpty);
+      if(E.length){clearTimeout(armT);arm=0;gb.textContent=B0;E.forEach(bx=>{const m=bx.querySelector('.msg');m.className='msg no';m.textContent='아직 답을 안 썼어요.'});gm.className='msg no';gm.textContent='아직 답을 안 쓴 문제가 있어요: '+E.map(qn).join(', ');E[0].scrollIntoView({behavior:'smooth',block:'center'});return}
+      if(!arm){arm=1;gb.textContent='정말 낼까요? 한 번 더 누르면 제출해요';gm.className='msg wait';gm.textContent='제출하면 바로 채점되고 답을 고칠 수 없어요.';armT=setTimeout(()=>{arm=0;gb.textContent=B0;gm.className='msg';gm.textContent=''},5000);return}
+      clearTimeout(armT);arm=0;gb.disabled=true;gb.textContent='채점 중...';L.forEach(bx=>{bx.querySelectorAll('.ans,input[type=radio],.ib').forEach(x=>x.disabled=true);const m=bx.querySelector('.msg');m.className='msg wait';m.textContent='채점 중...'});let bad=0,okN=0;const R=[];
+      for(const bx of L){const q=+bx.dataset.q,a=gv(bx),x=await api('submit',{no,act,q,answer:a});R.push([bx,x]);if(x.error){bad++;continue}rec(no,act,q,a,x.correct)}
+      R.forEach(([bx,x])=>{if(x.error){const m=bx.querySelector('.msg');m.className='msg no';m.textContent=x.error;bx.querySelectorAll('.ans,input[type=radio],.ib').forEach(y=>y.disabled=false);if(gEtc(bx))etcSync(bx);return}gLock(bx);if(gMsg(bx,x.correct,x.explain||''))okN++});
+      gb.disabled=false;gb.textContent=B0;gUpd();if(bad){gm.className='msg no';gm.textContent=`${L.length-bad}문제는 채점됐고, ${bad}문제는 저장하지 못했어요. 다시 눌러 주세요.`}else{gm.className='msg ok';gm.textContent=`채점 끝! ${L.length}문제 중 ${okN}문제 맞혔어요. 코드에 내 해석(줄 주석)은 계속 달 수 있어요.`}}}
   box.querySelectorAll('.chk').forEach(b=>b.onclick=async()=>{const bx=b.closest('.box'),q=+bx.dataset.q,m=bx.querySelector('.msg'),bl=[...bx.querySelectorAll('.blank')];let a;
     if(bx.dataset.etc){const ms=etcMiss(bx);if(ms){m.className='msg no';m.textContent=ms;return}a=bx.querySelector('.ib')?collect(bx):'열람'}else if(bl.length){if(bl.some(x=>!x.value.trim())){m.className='msg no';m.textContent='빈칸을 모두 채워보세요 !!';return}a=bl.map((x,k)=>`${k+1}: ${x.value.trim()}`).join('\n')}
     else a=bx.querySelector('input[type=radio]:checked')?.value??bx.querySelector('.ans')?.value??bx.querySelector('.free')?.value??'';
