@@ -637,7 +637,7 @@ button.rt-resume{background:linear-gradient(100deg,#1f6c52,#2a8a67);box-shadow:0
 /* ===== /v296 ===== */
 </style></head><body>
 <header><button class="ghost" id="tg" onclick="$('#toc').classList.toggle('open')">☰ 목차</button><b id="hm" role="button" tabindex="0" title="처음 화면으로" style="cursor:pointer">🌠 혜성특급</b><span id="acc"></span><span id="tm" class="tmc"></span><div id="hn" role="button" tabindex="0" title="공지 모두 보기"></div><div id="who"></div></header>
-<div id="wrap"><aside id="toc"></aside><main id="app"></main><aside id="side"></aside></div><footer id="ft">배곧해솔중학교 | v297</footer><div id="sv"></div>
+<div id="wrap"><aside id="toc"></aside><main id="app"></main><aside id="side"></aside></div><footer id="ft">배곧해솔중학교 | v298</footer><div id="sv"></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbwLLifk0o9iQ4pEEg1Owk8kzLDZc9b5xhTDTpzSzuRBdgkgqelYvBR_RpcgNHpUBqoA/exec';
 const $=s=>document.querySelector(s),app=$('#app');
@@ -1092,7 +1092,21 @@ async function contentView(no,act){S.at={sub:S.sub,no,act};here('content',{sub:S
   const pn=exNum(r.items);box.innerHTML=r.items.map((i,n)=>{if(EXQ.test(i.text))return exBox(i);n=pn[n];const s=sv(i.q),f=isF(i),v=s&&i.type==='설명쓰기'?String(s.answer).split('\n').map(l=>l.replace(/^\d+:\s?/,'')):[];
     const inp=(i.type==='설명쓰기'||i.type==='기타')?'':i.choices?i.choices.map(c=>`<label class="choice"><input type="radio" name="q${i.q}" value="${esc(c)}" ${s&&String(s.answer)===c?'checked':''}>${esc(c)}</label>`).join(''):i.type==='서술'?`<textarea class="free" style="min-height:90px;font-family:inherit" placeholder="생각을 자유롭게 써 보세요">${esc(s?s.answer:'')}</textarea>`:`<input class="ans" placeholder="답을 입력하세요" value="${esc(s?s.answer:'')}">`;
     const rq=i.req?' <span class="reqb">필수</span>':'';let bd=`<h3>문제 ${n+1}${i.title?' | '+esc(i.title):''}${rq}</h3>${fmt(String(i.text).replace(TPQ,''))}`+cd(i,v);const AK=/\[\s*답칸\s*\]/;bd=AK.test(bd)?bd.replace(AK,()=>inp).replace(/\[\s*답칸\s*\]/g,''):bd+inp;
-    return `<div class="box" data-q="${i.q}"${i.type==='기타'?' data-etc="1"':''}${i.req?' data-req="1"':''}>${bd}<div class="row"><button class="main chk">${f?'제출하기':'정답 확인'}</button></div><div class="msg ${s&&s.submitted&&(f||s.ok)?'ok':(s&&!s.submitted?'wait':'')}">${s&&s.submitted?(f?'이미 제출이 끝났어요! 수정해서 다시 보내셔도 됩니다 ~':(s.ok?'✅ 이전에 맞혔어요':'')):(s?'이어서 쓰던 내용이 있어요 (아직 제출 전)':'')}</div></div>`}).join('');
+    if(!f){const lk=s&&s.submitted;return `<div class="box" data-q="${i.q}" data-g="1"${lk?' data-lk="1"':''}${i.req?' data-req="1"':''}>${bd}<div class="msg ${lk?(s.ok?'ok':'no'):(s?'wait':'')}">${lk?(s.ok?'✅ 정답!':'❌ 틀렸어요.')+' (채점이 끝나서 답은 고칠 수 없어요)':(s?'이어서 쓰던 내용이 있어요 (아직 채점 전)':'')}</div></div>`}
+    return `<div class="box" data-q="${i.q}"${i.type==='기타'?' data-etc="1"':''}${i.req?' data-req="1"':''}>${bd}<div class="row"><button class="main chk">제출하기</button></div><div class="msg ${s&&s.submitted?'ok':(s?'wait':'')}">${s&&s.submitted?'이미 제출이 끝났어요! 수정해서 다시 보내셔도 됩니다 ~':(s?'이어서 쓰던 내용이 있어요 (아직 제출 전)':'')}</div></div>`}).join('');
+  /* v298: 정답 문항은 문제마다 바로 맞히지 않고, 모두 쓴 뒤 맨 아래 '모두 채점하기'로 한 번에 채점. 한 번 채점한 답은 고칠 수 없음(코드 줄 주석은 계속 달 수 있음) */
+  const gLock=bx=>{bx.dataset.lk='1';bx.querySelectorAll('.ans,input[type=radio]').forEach(x=>x.disabled=true)};
+  box.querySelectorAll('.box[data-lk]').forEach(gLock);
+  if(box.querySelector('.box[data-g]')){const gw=document.createElement('div');gw.className='box gall';gw.innerHTML=`<p style="margin:0 0 8px">정답이 있는 문제는 <b>모두 풀고 나서</b> 한 번에 채점해요. 채점한 뒤에는 답을 고칠 수 없어요.</p><div class="row"><button class="main" id="gall">모두 채점하기</button></div><div class="msg"></div>`;box.appendChild(gw);
+    const gb=gw.querySelector('#gall'),gm=gw.querySelector('.msg'),gv=bx=>bx.querySelector('input[type=radio]:checked')?.value??bx.querySelector('.ans')?.value??'',qn=bx=>bx.querySelector('h3').textContent.split('|')[0].replace('필수','').trim();
+    const gUpd=()=>{const left=box.querySelectorAll('.box[data-g]:not([data-lk])').length;gb.style.display=left?'':'none';if(!left){gm.className='msg ok';gm.textContent='채점이 모두 끝났어요! 코드에 내 해석(줄 주석)은 계속 달 수 있어요.'}};gUpd();let arm=0,armT=null;
+    gb.onclick=async()=>{const L=[...box.querySelectorAll('.box[data-g]:not([data-lk])')],E=L.filter(bx=>!String(gv(bx)).trim());
+      if(E.length){clearTimeout(armT);arm=0;gb.textContent='모두 채점하기';E.forEach(bx=>{const m=bx.querySelector('.msg');m.className='msg no';m.textContent='아직 답을 안 썼어요.'});gm.className='msg no';gm.textContent='아직 답을 안 쓴 문제가 있어요: '+E.map(qn).join(', ');E[0].scrollIntoView({behavior:'smooth',block:'center'});return}
+      if(!arm){arm=1;gb.textContent='정말 채점할까요? 한 번 더 누르면 채점해요';gm.className='msg wait';gm.textContent='채점하면 답을 고칠 수 없어요.';armT=setTimeout(()=>{arm=0;gb.textContent='모두 채점하기';gm.className='msg';gm.textContent=''},5000);return}
+      clearTimeout(armT);arm=0;gb.disabled=true;gb.textContent='채점 중...';let bad=0,okN=0;
+      for(const bx of L){const q=+bx.dataset.q,m=bx.querySelector('.msg'),a=gv(bx);m.className='msg wait';m.textContent='채점 중...';const x=await api('submit',{no,act,q,answer:a});
+        if(x.error){bad++;m.className='msg no';m.textContent=x.error;continue}rec(no,act,q,a,x.correct);gLock(bx);if(x.correct)okN++;m.className='msg '+(x.correct?'ok':'no');m.innerHTML=(x.correct?'✅ 정답! ':'❌ 틀렸어요. ')+fmt(x.explain||'')}
+      gb.disabled=false;gb.textContent='모두 채점하기';gUpd();if(bad){gm.className='msg no';gm.textContent=`${L.length-bad}문제 채점, ${bad}문제는 저장하지 못했어요. 다시 눌러 주세요.`}else{gm.className='msg ok';gm.textContent=`채점 끝! ${L.length}문제 중 ${okN}문제 맞혔어요. 코드에 내 해석(줄 주석)은 계속 달 수 있어요.`}}}
   box.querySelectorAll('.box[data-etc]').forEach(bx=>{const s=sv(+bx.dataset.q),mp={};if(s)String(s.answer).split('\n').forEach(l=>{const m=/^(\d+):\s?(.*)$/.exec(l);if(m)mp[m[1]]=m[2]});
     bx.querySelectorAll('.ib').forEach((el,k)=>{const v=mp[k+1];if(v!=null){if(el.type==='checkbox')el.checked=v==='1';else el.value=v;ibCheck(el)}});etcSync(bx);bx.addEventListener('change',()=>etcSync(bx))});
   box.querySelectorAll('.chk').forEach(b=>b.onclick=async()=>{const bx=b.closest('.box'),q=+bx.dataset.q,m=bx.querySelector('.msg'),bl=[...bx.querySelectorAll('.blank')];let a;
